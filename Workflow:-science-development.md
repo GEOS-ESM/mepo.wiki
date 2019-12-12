@@ -9,11 +9,10 @@ git clone -b v10.3.5 git@github.com:GEOS-ESM/GEOSgcm.git v10.3.5
 ```shell
 cd v10.3.5
 mepo init
-mepo clone # checkout all included components
+mepo clone # checkout *all* included components
 ```
-TIP: run `mepo list` for a list of components
-
-TIP: run `mepo whereis <component>` for the location of the component
+> 💡 run `mepo list` for a list of components  
+> 💡 run `mepo whereis <component>` for the relative location of a component
 
 ### Create and checkout new feature branches
 We create and checkout (from detached head) feature branch `feature/<username>/feature-dev` in `fvdycore` and `MAPL`
@@ -25,15 +24,16 @@ The above command is equivalent to running the following two commands
 mepo branch create feature/<username>/feature-dev fvdycore MAPL
 mepo checkout feature/<username>/feature-dev fvdycore MAPL
 ```
-TIP: run `mepo compare` to compare the current state with the original/last saved state
+> 💡 run `mepo compare` to compare the current state with the original/last saved state
 
 ### Develop and commit changes on feature branches
 Edit files and stage changes
 ```shell
-mepo status # check status of ALL components
+mepo status # check status of *all* components
 mepo stage fvdycore MAPL
 ```
-TIP: run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in all components.
+> 💡 run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in *all* components.
+
 Commit changes
 ```shell
 mepo commit "commit message" fvdycore MAPL
@@ -52,7 +52,7 @@ Next, create remote tracking branches and push
 mepo push fvdycore MAPL
 ```
 
-Finally, go to the GitHub location of each component and issue PRs. This step of issuing PRs can probably be handled by `mepo` at some point.
+Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing PRs can probably be handled by `mepo` at some point.
 
 ### Save state
 `mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved by running
