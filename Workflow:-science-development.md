@@ -11,8 +11,8 @@ cd v10.3.5
 mepo init
 mepo clone # checkout *all* included components
 ```
-> 💡 run `mepo list` for a list of components  
-> 💡 run `mepo whereis <component>` for the relative location of a component
+> 👉 run `mepo list` for a list of components  
+> 👉 run `mepo whereis <component>` for the relative location of a component
 
 ### Create and checkout new feature branches
 We create and checkout (from detached head) feature branch `feature/<username>/feature-dev` in `fvdycore` and `MAPL`
@@ -24,7 +24,7 @@ The above command is equivalent to running the following two commands
 mepo branch create feature/<username>/feature-dev fvdycore MAPL
 mepo checkout feature/<username>/feature-dev fvdycore MAPL
 ```
-> 💡 run `mepo compare` to compare the current state with the original/last saved state
+> 👉 run `mepo compare` to compare the current state with the original/last saved state
 
 ### Develop and commit changes on feature branches
 Edit files and stage changes
@@ -32,7 +32,7 @@ Edit files and stage changes
 mepo status # check status of *all* components
 mepo stage fvdycore MAPL
 ```
-> 💡 run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in *all* components.
+> 👉 run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in *all* components.
 
 Commit changes
 ```shell
