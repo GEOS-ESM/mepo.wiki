@@ -55,7 +55,7 @@ mepo push fvdycore MAPL
 Finally, go to the GitHub location of each component and issue PRs. This step of issuing PRs can probably be handled by `mepo` at some point.
 
 ### Save state
-`mepo` works by reading a list of components (default: repolist.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved by running
+`mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved by running
 ```shell
 mepo save
 ```
