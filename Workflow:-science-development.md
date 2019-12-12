@@ -33,7 +33,7 @@ Edit files and stage changes
 mepo status # check status of ALL components
 mepo stage fvdycore MAPL
 ```
-TIP: run `mepo unstage <component>` to unstage changes in `component`. `mepo unstage` whill unstage changes in all components.
+TIP: run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in all components.
 Commit changes
 ```shell
 mepo commit "commit message" fvdycore MAPL
@@ -47,10 +47,11 @@ git checkout <develop-branch>
 git checkout feature/<username>/feature-dev
 git merge <develop-branch>
 ```
-Next, push the feature branches to remote
+Next, create remote tracking branches and push
 ```shell
 mepo push fvdycore MAPL
 ```
+
 Finally, go to the GitHub location of each component and issue PRs. This step of issuing PRs can probably be handled by `mepo` at some point.
 
 ### Save state
