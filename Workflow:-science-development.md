@@ -15,7 +15,7 @@ mepo clone # checkout *all* included components
 > 👉 run `mepo whereis <component>` for the relative location of a component
 
 ### Create and checkout new feature branches
-We create and checkout (from detached head) feature branch `feature/<username>/feature-dev` in `fvdycore` and `MAPL`
+Checkout, from detached head, feature branch `feature/<username>/feature-dev` in `fvdycore` and `MAPL`
 ```shell
 mepo checkout -b feature/<username>/feature-dev fvdycore MAPL
 ```
@@ -40,7 +40,7 @@ mepo commit "commit message" fvdycore MAPL
 ```
 
 ### Merge
-**Step 1**: The first step in the merge process is to catch up with the latest changes in the `develop` branches of each component. Checkout the specified develop branches and *pull the latest changes in those branches*
+**Step 1**: Catch up with the latest changes in the `develop` branches of each component. Checkout the develop branches (specified in `components.yaml`) and *pull the latest changes in those branches*
 ```shell
 mepo develop fvdycore MAPL
 ```
