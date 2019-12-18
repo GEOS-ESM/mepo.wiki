@@ -40,19 +40,24 @@ mepo commit "commit message" fvdycore MAPL
 ```
 
 ### Merge
-The first step in the merge process is to catch up with the latest changes in the `develop` branches of each component. This step still needs to be done manually, using `git` commands. For our example, `for component in ['fvdycore', 'MAPL']`, do
+**Step 1**: The first step in the merge process is to catch up with the latest changes in the `develop` branches of each component. Checkout the specified develop branches and *pull the latest changes in those branches*
 ```shell
-cd $(mepo whereis <component>)
-git checkout <develop-branch>
-git checkout feature/<username>/feature-dev
+mepo develop fvdycore MAPL
+```
+**Step 2**: Checkout feature branches
+```shell
+mepo checkout feature/<username>/feature-dev fvdycore MAPL
+```
+**Step 3**: Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.\
+For our example, `for component in ['fvdycore', 'MAPL']`, do
+```shell
 git merge <develop-branch>
 ```
-Next, create remote tracking branches and push
+**Step 4**: Create remote tracking branches and push
 ```shell
 mepo push fvdycore MAPL
 ```
-
-Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing PRs can probably be handled by `mepo` at some point.
+**Step 5**: Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing PRs can probably be handled by `mepo` at some point.
 
 ### Save state
 `mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved by running
