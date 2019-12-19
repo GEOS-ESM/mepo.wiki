@@ -6,11 +6,13 @@ Developer starts development of a new feature on some fixture (e.g. `GEOSgcm`). 
 git clone git@github.com:GEOS-ESM/GEOSgcm.git
 cd GEOSgcm
 ```
+The top level fixture contains the `mepo` config file, `components.yaml`.
+
 #### Initialize mepo
 ```shell
 mepo init
 ```
-`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
+`mepo` reads a config file (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) containing a list of components, and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
 
 #### Clone components
 Clone all components that are include in `components.yaml`
