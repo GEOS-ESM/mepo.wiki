@@ -32,7 +32,7 @@ Edit files and stage changes
 mepo status # check status of *all* components
 mepo stage fvdycore MAPL
 ```
-> 👉 run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in *all* components.
+> 👉 run `mepo unstage <component>` to unstage changes in the specified component. A `mepo unstage` will unstage changes in *all* components.
 
 Commit changes
 ```shell
