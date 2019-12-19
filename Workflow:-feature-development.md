@@ -4,22 +4,27 @@ Developer starts development of a new feature on some fixture (e.g. `GEOSgcm`). 
 #### Clone top level fixture
 ```shell
 git clone git@github.com:GEOS-ESM/GEOSgcm.git
-```
-#### Clone components
-```shell
 cd GEOSgcm
-mepo init
-mepo clone # checkout *all* included components
 ```
-> 👉 run `mepo list` for a list of components  
-> 👉 run `mepo whereis <component>` for the relative location of a component
+#### Initialize mepo
+```shell
+mepo init
+```
+`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
+
+#### Clone components
+Clone all components that are include in `components.yaml`
+```shell
+mepo clone
+```
+> 👉 `mepo list` lists all components  
+> 👉 `mepo whereis <component>` prints the relative location of the specified component
 
 ### Create and checkout new feature branches
-**Step 1**: Checkout `develop` branches of components `fvdycore` and `MAPL` and pull in the latest changes in those branches
+Checkout `develop` branches of components `fvdycore` and `MAPL` and pull in the latest changes in those branches
 ```shell
 mepo develop fvdycore MAPL
 ```
-**Step 2**:
 Create and checkout feature branch `feature/<username>/feature-dev`, based off `develop` branches, in `fvdycore` and `MAPL`
 ```shell
 mepo checkout -b feature/<username>/feature-dev fvdycore MAPL
@@ -29,15 +34,27 @@ The above command is equivalent to running the following two commands
 mepo branch create feature/<username>/feature-dev fvdycore MAPL
 mepo checkout feature/<username>/feature-dev fvdycore MAPL
 ```
-> 👉 run `mepo compare` to compare the current state with the original/last saved state
+> 👉 `mepo compare` compares the current state with the original/last saved state\
+> 👉 `mepo branch list` prints local branches of all components\
+> 👉 `mepo branch list -a` prints local and remote branches of all components\
+> 👉 `mepo branch delete <branch-name> fvdycore MAPL` deletes branch `<branch-name>` of the specified components
 
 ### Develop and commit changes on feature branches
-Edit files and stage changes
+Edit files and check status (of *all* components)
 ```shell
-mepo status # check status of *all* components
+mepo status
+```
+Stage changes
+```shell
 mepo stage fvdycore MAPL
 ```
-> 👉 run `mepo unstage <component>` to unstage changes in in the specified component. A `mepo unstage` will unstage changes in *all* components.
+To stage *untracked* files as well in the specified components, run
+```shell
+mepo stage --untracked fvdycore MAPL
+```
+A requirement for staging is that the branch in *not* in a 'detached head' state.
+> 👉 `mepo unstage` will unstage changes in *all* components
+> 👉 `mepo unstage <component>` unstages changes in in the specified component
 
 Commit changes
 ```shell
@@ -45,27 +62,28 @@ mepo commit "commit message" fvdycore MAPL
 ```
 
 ### Merge
-**Step 1**: Catch up with the latest changes in the `develop` branches of each component.
+Catch up with the latest changes in the `develop` branches of each component.
 ```shell
 mepo develop fvdycore MAPL
 ```
-**Step 2**: Checkout feature branches
+Checkout feature branches
 ```shell
 mepo checkout feature/<username>/feature-dev fvdycore MAPL
 ```
-**Step 3**: Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.\
+Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.\
 For our example, `for component in ['fvdycore', 'MAPL']`, do
 ```shell
 git merge <develop-branch>
 ```
-**Step 4**: Create remote tracking branches and push
+Create remote tracking branches and push
 ```shell
 mepo push fvdycore MAPL
 ```
-**Step 5**: Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing PRs can probably be handled by `mepo` at some point.
+Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing pull/merge requests can probably be handled by `mepo` at some point.
 
 ### Save state
-`mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved by running
+`mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved to both a new internal state and a config file by issuing the command
 ```shell
 mepo save
 ```
+`mepo save` requires that each modified component is on a branch that is synced with remote. A `mepo save`, without a file name, creates the config file `components-new.yaml` in the directory where the command was run. A new config file name can be specified via `mepo save <new-config-file.yaml>`. 
