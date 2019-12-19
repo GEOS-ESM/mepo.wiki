@@ -1,4 +1,4 @@
-Developer starts development of a new feature on some fixture (e.g. `GEOSgcm`). Changes are required in components `fvdycore` and `MAPL`. A typical mepo workflow can be as follows:
+Developer starts development of a new feature on some fixture (e.g. `GEOSgcm`). Changes are required in components `fvdycore` and `MAPL`. This is very similar to the [science development workflow](https://github.com/pchakraborty/mepo/wiki/Workflow:-science-development), but here we can start on the `develop` track, instead of starting from an approved tag. A typical mepo workflow can be as follows:
 
 ### Clone
 #### Clone top level fixture
@@ -21,7 +21,7 @@ mepo clone
 > 👉 `mepo whereis <component>` prints the relative location of the specified component
 
 ### Create and checkout new feature branches
-Checkout `develop` branches of components `fvdycore` and `MAPL` and pull in the latest changes in those branches
+Since, for feature development, we start on the `develop` track, we first checkout `develop` branches of components `fvdycore` and `MAPL` and pull in the latest changes in those branches
 ```shell
 mepo develop fvdycore MAPL
 ```
