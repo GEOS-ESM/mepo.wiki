@@ -11,7 +11,7 @@ cd v10.3.5
 ```shell
 mepo init
 ```
-`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved that. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
+`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
 
 #### Clone components
 Clone all components that are included in `components.yaml`.
