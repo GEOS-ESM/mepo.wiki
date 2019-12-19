@@ -55,7 +55,7 @@ To stage *untracked* files as well in the specified components, run
 mepo stage --untracked fvdycore MAPL
 ```
 A requirement for staging is that the branch in *not* in a 'detached head' state.
-> 👉 `mepo unstage` will unstage changes in *all* components
+> 👉 `mepo unstage` will unstage changes in *all* components\
 > 👉 `mepo unstage <component>` unstages changes in in the specified component
 
 Commit changes
