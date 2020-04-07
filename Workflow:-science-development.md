@@ -1,17 +1,20 @@
-Scientist starts from an approved tag (e.g. v10.3.5) on some top level fixture (e.g. `GEOSgcm`), and wishes all science aspects to remain frozen as they develop some new feature. Changes are required in components `fvdycore` and `MAPL`. A typical mepo workflow can be as follows:
+Scientist starts from an approved tag (e.g. v10.12.1) on some top level
+fixture (e.g. `GEOSgcm`), and wishes all science aspects to remain
+frozen as they develop some new feature. Changes are required in
+components `GEOSgcm_GridComp` and `GEOSgcm_App`. A typical mepo workflow can be as follows:
 
 ### Clone
 #### Clone top level fixture
 ```shell
-git clone -b v10.3.5 git@github.com:GEOS-ESM/GEOSgcm.git v10.3.5
-cd v10.3.5
+git clone -b v10.12.1 git@github.com:GEOS-ESM/GEOSgcm.git v10.12.1
+cd v10.12.1
 ```
 
 #### Initialize mepo
 ```shell
 mepo init
 ```
-`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSfvdycore/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
+`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSgcm/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`.
 
 #### Clone components
 Clone all components that are included in `components.yaml`.
@@ -22,19 +25,21 @@ mepo clone
 > 👉 `mepo whereis <component>` prints the relative location of the specified component
 
 ### Create and checkout new feature branches
-Checkout, from detached head, feature branch `feature/<username>/feature-dev` in components `fvdycore` and `MAPL`
+Checkout, from detached head, feature branch
+`feature/<username>/feature-dev` in components `GEOSgcm_GridComp` and
+`GEOSgcm_App`
 ```shell
-mepo checkout -b feature/<username>/feature-dev fvdycore MAPL
+mepo checkout -b feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
 ```
 The above command is equivalent to running the following two commands
 ```shell
-mepo branch create feature/<username>/feature-dev fvdycore MAPL
-mepo checkout feature/<username>/feature-dev fvdycore MAPL
+mepo branch create feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
+mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
 ```
 > 👉 `mepo compare` compares the current state with the original/last saved state\
 > 👉 `mepo branch list` prints *local* branches of all components\
 > 👉 `mepo branch list -a` prints *local and remote* branches of all components\
-> 👉 `mepo branch delete <branch-name> fvdycore MAPL` deletes branch `<branch-name>` of the specified components
+> 👉 `mepo branch delete <branch-name> GEOSgcm_GridComp GEOSgcm_App` deletes branch `<branch-name>` of the specified components
 
 ### Develop and commit changes on feature branches
 Edit files and check status (of *all* components)
@@ -43,11 +48,11 @@ mepo status
 ```
 Stage changes
 ```shell
-mepo stage fvdycore MAPL
+mepo stage GEOSgcm_GridComp GEOSgcm_App
 ```
 To stage *untracked* files as well in the specified components, run
 ```shell
-mepo stage --untracked fvdycore MAPL
+mepo stage --untracked GEOSgcm_GridComp GEOSgcm_App
 ```
 A requirement for staging is that the branch is *not* in a 'detached head' state.
 > 👉 `mepo unstage` will unstage changes in *all* components\
@@ -55,26 +60,35 @@ A requirement for staging is that the branch is *not* in a 'detached head' state
 
 Commit changes
 ```shell
-mepo commit "commit message" fvdycore MAPL
+mepo commit -m "commit message" GEOSgcm_GridComp GEOSgcm_App
 ```
+or you can do:
+```shell
+mepo commit GEOSgcm_GridComp GEOSgcm_App
+```
+and it will open `$EDITOR` for you to write a commit message for all
+repos.
 
 ### Merge
-Catch up with the latest changes in the `develop` branches of each component. Checkout the develop branches (specified in `components.yaml`), and *pull the latest changes in those branches*, of components `fvdycore` and `MAPL`
+Catch up with the latest changes in the `develop` branches of each
+component. Checkout the develop branches (specified in
+`components.yaml`), and *pull the latest changes in those branches*, of
+components `GEOSgcm_GridComp` and `GEOSgcm_App`
 ```shell
-mepo develop fvdycore MAPL
+mepo develop GEOSgcm_GridComp GEOSgcm_App
 ```
 Checkout feature branches
 ```shell
-mepo checkout feature/<username>/feature-dev fvdycore MAPL
+mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
 ```
 Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.\
-For our example, `for component in ['fvdycore', 'MAPL']`, do
+For our example, `for component in ['GEOSgcm_GridComp', 'GEOSgcm_App']`, do
 ```shell
 git merge <develop-branch>
 ```
 Create remote tracking branches and push
 ```shell
-mepo push fvdycore MAPL
+mepo push GEOSgcm_GridComp GEOSgcm_App
 ```
 Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing pull/merge requests can probably be handled by `mepo` at some point.
 
