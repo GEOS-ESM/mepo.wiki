@@ -60,8 +60,13 @@ A requirement for staging is that the branch in *not* in a 'detached head' state
 
 Commit changes
 ```shell
-mepo commit "commit message" fvdycore MAPL
+mepo commit -m "commit message" fvdycore MAPL
 ```
+or you can do:
+```shell
+mepo commit fvdycore MAPL
+```
+and it will open `$EDITOR` and let you add a commit message for all repos there.
 
 ### Merge
 Catch up with the latest changes in the `develop` branches of each component.
