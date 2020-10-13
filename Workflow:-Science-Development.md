@@ -1,7 +1,24 @@
+
+
 In this process, the scientist starts from an approved tag (e.g. v10.16.0) on some top level
 fixture (e.g. `GEOSgcm`), and wishes all science aspects to remain
 frozen as they develop some new feature. Changes are required in
-components `GEOSgcm_GridComp` and `GEOSgcm_App`. A typical mepo workflow can be as follows:
+components `GEOSgcm_GridComp` and `GEOSgcm_App`. 
+
+A typical mepo workflow can be as follows:
+
+   * [Cloning with mepo](#cloning-with-mepo)
+      * [Clone top level fixture with All-in-One mepo clone](#clone-top-level-fixture-with-all-in-one-mepo-clone)
+         * [Separate Commands](#separate-commands)
+      * [mepo status](#mepo-status)
+   * [Create and checkout new feature branches](#create-and-checkout-new-feature-branches)
+      * [mepo compare](#mepo-compare)
+   * [Develop and commit changes on feature branches](#develop-and-commit-changes-on-feature-branches)
+      * [Staging changes](#staging-changes)
+      * [Committing changes](#committing-changes)
+   * [Pushing changes](#pushing-changes)
+   * [Merging with development](#merging-with-development)
+   * [Save state](#save-state)
 
 # Cloning with `mepo`
 ## Clone top level fixture with All-in-One `mepo clone`
@@ -26,7 +43,7 @@ UMD_Etc                | (t) v1.0.3
 CPLFCST_Etc            | (t) v1.0.1
 ```
 
-## Separate Commands
+### Separate Commands
 Note that the `mepo clone -b` command is actually a combination of a few `mepo` commands. What this does is:
 
 1. Clone from git
@@ -62,7 +79,7 @@ $ cd ..
 
 `mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSgcm/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off of that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`. Running `mepo clone` then clones all the "subcomponents" that are included in `components.yaml`.
 
-### `mepo status`
+## `mepo status`
 
 One of the most useful commands is `mepo status` which presents the current status of your multi-repository checkout. Running this now will produce output much like the output seen at the end of the `mepo clone` above:
 ```console
@@ -90,7 +107,7 @@ Because we cloned a fixed tag of GEOSgcm, we are on tags (`(t)`). Other things y
 
 Note that most `mepo` commands other than `init` and `clone` will work *anywhere* in the multi-repo checkout.
 
-## Create and checkout new feature branches
+# Create and checkout new feature branches
 
 Now, after you run `mepo clone` you will be in a "detached head" state in all components. This was done to echo both how `manage_externals` operates as well as how CVS works. When you checkout a tag in CVS, you are on a "sticky tag" which cannot be committed to. In CVS you must checkout a branch to commit on and so must you with `mepo`. 
 
@@ -130,7 +147,7 @@ CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
 Notice how `GEOSgcm_GridComp` and `GEOSgcm_App` are now changed to new branches (`(b)`) with no detached head. (In an actual console with colors available, the repo names will be colorized as red.)
 
-### `mepo compare`
+## `mepo compare`
 
 Another command worth mentioning is `mepo compare` which compares the current state of the checkout to that of the original (or last saved, see below) state:
 ```console
@@ -159,7 +176,7 @@ Other commands involving branches are:
 > 👉 `mepo branch list -a` prints *local and remote* branches of all components\
 > 👉 `mepo branch delete <branch-name> GEOSgcm_GridComp GEOSgcm_App` deletes branch `<branch-name>` of the specified components
 
-## Develop and commit changes on feature branches
+# Develop and commit changes on feature branches
 
 Much like regular git workflow, you now will make your changes and then stage-and-commit them. So let's say you've made changes. If you run `mepo status` you'll see what you've done:
 ```console
@@ -224,7 +241,7 @@ index 0f1f7d2..7fd030a 100644
 ─────────────────────────────────────────────────────────────────────────────────────────
 ```
 
-### Staging changes
+## Staging changes
 
 Now you enter into one of the differences in `mepo` compared to `git`. In pure git you run `git add` to stage changes. In `mepo`, you run `mepo stage <repo> <repo>...` to stage them:
 ```console
@@ -263,7 +280,7 @@ A requirement for staging is that the branch is *not* in a 'detached head' state
 > 👉 `mepo unstage` will unstage changes in *all* components\
 > 👉 `mepo unstage <component>` unstages changes in the specified component
 
-### Committing changes
+## Committing changes
 
 Now you have staged your changes, you need to commit them. This is done with `mepo commit`:
 Commit changes
@@ -302,7 +319,7 @@ CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
 shows that git doesn't see any uncommitted or unstaged changes.
 
-## Pushing changes
+# Pushing changes
 
 Now you can push your changes to GitHub with:
 ```console
@@ -333,7 +350,7 @@ To github.com:GEOS-ESM/GEOSgcm_App.git
  * [new branch]      feature/mathomp4/awesome-new-feature -> feature/mathomp4/awesome-new-feature
 ```
 
-## Merging with development
+# Merging with development
 
 If your science development takes a while, it might be necessary to sync up with the develop branches on GitHub so that a good PR can be made. To do this, we'll first checkout the develop branches using `mepo develop`:
 ```shell
@@ -358,7 +375,8 @@ though you might need to do more staging, commits, etc.
 
 Finally, go to the remote location (GitHub or similar) of each component and issue pull/merge requests. This step of issuing pull/merge requests can probably be handled by `mepo` at some point.
 
-## Save state
+# Save state
+
 `mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved to both a new internal state and a config file by issuing the command
 ```console
 $ mepo save
