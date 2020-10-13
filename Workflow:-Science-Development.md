@@ -272,8 +272,8 @@ UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
 To stage *untracked* files as well in the specified components, run
-```shell
-mepo stage --untracked GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo stage --untracked GEOSgcm_GridComp GEOSgcm_App
 ```
 A requirement for staging is that the branch is *not* in a 'detached head' state.
 > 👉 `mepo unstage` will unstage changes in *all* components\
@@ -289,8 +289,8 @@ $ mepo commit -m "Commit awesome new feature" GEOSgcm_GridComp GEOSgcm_App
 + GEOSgcm_App: AGCM.rc.tmpl
 ```
 or you can do:
-```shell
-mepo commit GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo commit GEOSgcm_GridComp GEOSgcm_App
 ```
 and it will open `$EDITOR` for you to write a commit message for all
 repos.
@@ -352,23 +352,23 @@ To github.com:GEOS-ESM/GEOSgcm_App.git
 # Merging with development
 
 If your science development takes a while, it might be necessary to sync up with the develop branches on GitHub so that a good PR can be made. To do this, we'll first checkout the develop branches using `mepo develop`:
-```shell
-mepo develop GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo develop GEOSgcm_GridComp GEOSgcm_App
 ```
 `mepo develop` looks inside of `components.yaml` to find the branch specified for development. For these two repos, that is `develop`.
 then go back to our feature branches:
-```shell
-mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
 ```
 Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.
 
 For our example:
-```shell
-git merge <develop-branch>
+```console
+$ git merge <develop-branch>
 ```
 Depending on how long your work has taken, this might cause conflicts that are often easily solved. If you have issues, contact the SI Team. After that, you can re-push your branches (after testing!):
-```shell
-mepo push GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo push GEOSgcm_GridComp GEOSgcm_App
 ```
 though you might need to do more staging, commits, etc.
 
