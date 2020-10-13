@@ -85,7 +85,6 @@ One of the most useful commands is `mepo status` which presents the current stat
 ```console
 $ mepo status
 Checking status...
-Checking status...
 env                    | (t) v3.0.0 (DH)
 cmake                  | (t) v3.2.0 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
@@ -121,8 +120,8 @@ $ mepo checkout -b feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm
 ```
 The above command is equivalent to running the following two commands
 ```console
-$ mepo branch create feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
-$ mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
+$ mepo branch create feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
+$ mepo checkout feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 ```
 If you now run `mepo status`, you'll see:
 ```console
