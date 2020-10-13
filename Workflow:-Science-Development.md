@@ -1,5 +1,3 @@
-
-
 In this process, the scientist starts from an approved tag (e.g. v10.16.0) on some top level
 fixture (e.g. `GEOSgcm`), and wishes all science aspects to remain
 frozen as they develop some new feature. Changes are required in
