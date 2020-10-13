@@ -1,6 +1,23 @@
 Developer starts development of a new feature on some fixture (e.g.
 `GEOSgcm`). Changes are required in components `GEOSgcm_GridComp` and
-`GEOSgcm_App`. This is very similar to the [science development workflow](https://github.com/mepo/wiki/Workflow:-science-development), but here we can start on the `develop` track, instead of starting from an approved tag. A typical mepo workflow can be as follows:
+`GEOSgcm_App`. This is very similar to the [science development workflow](https://github.com/mepo/wiki/Workflow:-science-development), but here we can start on the `develop` track, instead of starting from an approved tag. 
+
+A typical mepo workflow can be as follows:
+
+   * [Cloning with mepo](#cloning-with-mepo)
+      * [Clone top level fixture with All-in-One mepo clone](#clone-top-level-fixture-with-all-in-one-mepo-clone)
+         * [Separate Commands](#separate-commands)
+      * [mepo status](#mepo-status)
+   * [Create and checkout new feature branches](#create-and-checkout-new-feature-branches)
+      * [Checkout development branches](#checkout-development-branches)
+      * [Create feature branches](#create-feature-branches)
+      * [mepo compare](#mepo-compare)
+   * [Develop and commit changes on feature branches](#develop-and-commit-changes-on-feature-branches)
+      * [Staging changes](#staging-changes)
+      * [Committing changes](#committing-changes)
+   * [Pushing changes](#pushing-changes)
+   * [Merging with development](#merging-with-development)
+   * [Save state](#save-state)
 
 # Cloning with `mepo`
 ## Clone top level fixture with All-in-One `mepo clone`
