@@ -299,8 +299,8 @@ UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
 To stage *untracked* files as well in the specified components, run
-```shell
-mepo stage --untracked GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo stage --untracked GEOSgcm_GridComp GEOSgcm_App
 ```
 A requirement for staging is that the branch is *not* in a 'detached head' state.
 > 👉 `mepo unstage` will unstage changes in *all* components\
@@ -316,8 +316,8 @@ $ mepo commit -m "Commit awesome new feature" GEOSgcm_GridComp GEOSgcm_App
 + GEOSgcm_App: AGCM.rc.tmpl
 ```
 or you can do:
-```shell
-mepo commit GEOSgcm_GridComp GEOSgcm_App
+```console
+$ mepo commit GEOSgcm_GridComp GEOSgcm_App
 ```
 and it will open `$EDITOR` for you to write a commit message for all
 repos.
