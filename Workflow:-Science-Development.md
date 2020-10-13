@@ -46,6 +46,7 @@ Note that the `mepo clone -b` command is actually a combination of a few `mepo` 
 
 1. Clone from git
 2. Change directory into clone
+3. Checkout the tag
 3. Run `mepo init`
 4. Run `mepo clone`
 5. Change back down directory
@@ -53,6 +54,7 @@ Note that the `mepo clone -b` command is actually a combination of a few `mepo` 
 ```console
 $ git clone -b v10.16.0 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.0
 $ cd v10.16.0
+$ git checkout v10.16.0
 $ mepo init
 Initializing mepo using components.yaml
 $ mepo clone
