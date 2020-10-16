@@ -9,15 +9,24 @@ A typical mepo workflow can be as follows:
       * [Clone top level fixture with All-in-One mepo clone](#clone-top-level-fixture-with-all-in-one-mepo-clone)
          * [Separate Commands](#separate-commands)
       * [mepo status](#mepo-status)
+   * [Building the model](#building-the-model)
+      * [Using parallel_build.csh](#using-parallel_buildcsh)
+      * [Manual CMake/Make](#manual-cmakemake)
+         * [Running CMake](#running-cmake)
+            * [Building with Debugging](#building-with-debugging)
+         * [Running Make](#running-make)
    * [Create and checkout new feature branches](#create-and-checkout-new-feature-branches)
+      * [Create feature branches](#create-feature-branches)
+         * [Branch Type](#branch-type)
+         * [Description](#description)
       * [mepo compare](#mepo-compare)
    * [Develop and commit changes on feature branches](#develop-and-commit-changes-on-feature-branches)
       * [Staging changes](#staging-changes)
       * [Committing changes](#committing-changes)
+         * [Closing Keywords](#closing-keywords)
    * [Pushing changes](#pushing-changes)
    * [Merging with development](#merging-with-development)
    * [Save state](#save-state)
-
 # Cloning with `mepo`
 ## Clone top level fixture with All-in-One `mepo clone`
 ```console
