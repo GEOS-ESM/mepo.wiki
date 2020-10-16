@@ -106,22 +106,88 @@ Because we cloned a fixed tag of GEOSgcm, we are on tags (`(t)`). Other things y
 
 Note that most `mepo` commands other than `init` and `clone` will work *anywhere* in the multi-repo checkout.
 
+# Building the model
+
+At this point, you have the model as it is defined in `components.yaml`. You can build the model now or at any stage. This can be done either with `parallel_build.csh` or with a manual CMake/make procedure.
+
+## Using parallel_build.csh
+
+As usual, to use `parallel_build.csh` you can run `parallel_build.csh`. To build with debugging, you can use `parallel_build.csh -debug`.
+
+## Manual CMake/Make
+
+### Running CMake
+
+To build manually on, say, a compute node you can run:
+```console
+$ mkdir build
+$ cd build
+$ cmake .. -DBASEDIR=$BASEDIR/Linux -DCMAKE_Fortran_COMPILER=ifort -DCMAKE_INSTALL_PREFIX=../install
+...lots of CMake output
+```
+This tells CMake you want to install to `../install`. (The `-DCMAKE_Fortran_COMPILER=ifort` is not strictly required on NCCS Discover. But at NAS, it is due to differences in modulefiles.)
+
+#### Building with Debugging
+
+To tell CMake you want to build with debugging flags add: `-DCMAKE_BUILD_TYPE=Debug`. By default, GEOS will use `Release` which is optimized.
+
+### Running Make
+
+Once CMake is complete, you can now build with GNU Make by running:
+
+```console
+$ make -jN install
+```
+where `N` is the number of parallel jobs. Note that it is preferable to build on a compute node when doing so interactively. If you build on a head node, you should limit yourself to `make -j3` or less as higher numbers can have a deleterious effect on other users. On a compute node, GEOS scales pretty well to, say, `make -j10 install` but there is little benefit past that (and can often get slower slightly due to memory contention). 
+
 # Create and checkout new feature branches
 
 Now, after you run `mepo clone` you will be in a "detached head" state in all components. This was done to echo both how `manage_externals` operates as well as how CVS works. When you checkout a tag in CVS, you are on a "sticky tag" which cannot be committed to. In CVS you must checkout a branch to commit on and so must you with `mepo`. 
+
+## Create feature branches
+
+GEOS recommends the use of [Git-Flow style branch naming](https://nvie.com/posts/a-successful-git-branching-model/#supporting-branches) in the style of:
+```
+branchtype/username/description
+```
+The `username` is self-explanatory and is mainly there for easy determination of who a branch might belong to (as branches often can become stale or abandoned).
+
+### Branch Type
+
+There are three general branch types:
+
+1. feature
+
+    Feature branches introduce new features to the model. They should branch from `develop` and merge back to `develop`.
+
+2. bugfix
+
+    Bugfix branches are for bugs that are in `develop` and help the Gatekeepers better recognize that this is a bug and should be taken care of. Like feature branches, you branch from `develop` and merge to `develop`.
+
+3. hotfix
+
+    Hotfix branches are a (hopefully) rare and special type of bugfix branch. Hotfixes are done against `main` as they represent a bug that even current, stable releases have. In this case, you branch from `main` (so you don't run `mepo develop`) and merge into `main`. Then you usually *immediately* merge `main` into `develop` as hotfixes are usually bugs in all branches!
+
+### Description
+
+The `description` is mainly for to help identify the purpose of a feature branch. We recommend that users first file an Issue on the repositories where the feature is going. You can then prepend your feature branch description with the issue number. So let's say you open an issue and it is issue #345, then you can make a branch name like:
+```
+feature/mathomp4/#345-my-awesome-new-feature
+```
+
 
 For example, now we will checkout, from detached head, a new feature branch
 `feature/<username>/feature-dev` in components `GEOSgcm_GridComp` and
 `GEOSgcm_App`
 ```console
-$ mepo checkout -b feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
-+ GEOSgcm_GridComp: feature/mathomp4/awesome-new-feature
-+ GEOSgcm_App: feature/mathomp4/awesome-new-feature
+$ mepo checkout -b feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
++ GEOSgcm_GridComp: feature/mathomp4/#345-awesome-new-feature
++ GEOSgcm_App: feature/mathomp4/#345-awesome-new-feature
 ```
 The above command is equivalent to running the following two commands
 ```console
-$ mepo branch create feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
-$ mepo checkout feature/mathomp4/awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
+$ mepo branch create feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
+$ mepo checkout feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 ```
 If you now run `mepo status`, you'll see:
 ```console
@@ -134,13 +200,13 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.1.6 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
@@ -160,13 +226,13 @@ NCEP_Shared            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)                  | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.1.6 (DH)                  | (t) v2.1.6 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH) | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.0 (DH)                 | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_GridComp       | (t) v1.11.0 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)                  | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)             | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)                  | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)        | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)             | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.8 (DH)                  | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_App            | (t) v1.3.8 (DH)                  | (b) feature/mathomp4/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)                  | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 ```
@@ -188,14 +254,14 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.1.6 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, not staged
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
    | AGCM.rc.tmpl: modified, not staged
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
@@ -259,14 +325,14 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.1.6 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, staged
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
    | AGCM.rc.tmpl: modified, staged
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
@@ -284,7 +350,7 @@ A requirement for staging is that the branch is *not* in a 'detached head' state
 Now you have staged your changes, you need to commit them. This is done with `mepo commit`:
 Commit changes
 ```console
-$ mepo commit -m "Commit awesome new feature" GEOSgcm_GridComp GEOSgcm_App
+$ mepo commit -m "Closes #345. Commit awesome new feature" GEOSgcm_GridComp GEOSgcm_App
 + GEOSgcm_GridComp: GEOS_GcmGridComp.F90
 + GEOSgcm_App: AGCM.rc.tmpl
 ```
@@ -294,6 +360,10 @@ $ mepo commit GEOSgcm_GridComp GEOSgcm_App
 ```
 and it will open `$EDITOR` for you to write a commit message for all
 repos.
+
+### Closing Keywords
+
+Note that adding `Closes #<issue-number>.` is [keyword phrase that tells GitHub](https://docs.github.com/en/free-pro-team@latest/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) that when this branch is finally merged, the issue can be automatically closed.
 
 Now another status:
 ```console
