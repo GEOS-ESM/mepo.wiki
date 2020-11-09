@@ -32,20 +32,20 @@ A typical mepo workflow can be as follows:
 ```console
 $ mepo clone git@github.com:GEOS-ESM/GEOSgcm.git
 Initializing mepo using components.yaml
-env                    | (t) v3.0.0
+env                    | (t) v3.0.1
 cmake                  | (t) v3.2.1
 ecbuild                | (t) geos/v1.0.5
 NCEP_Shared            | (t) v1.0.1
-GMAO_Shared            | (t) v1.3.0
-MAPL                   | (t) v2.1.6
+GMAO_Shared            | (t) v1.3.3
+MAPL                   | (t) v2.3.4
 FMS                    | (t) geos/2019.01.02+noaff.1
-GEOSgcm_GridComp       | (t) v1.11.0
+GEOSgcm_GridComp       | (t) v1.11.2
 FVdycoreCubed_GridComp | (t) v1.2.5
 fvdycore               | (t) geos/v1.1.3
 GEOSchem_GridComp      | (t) v1.4.1
 mom                    | (t) geos/5.1.0+1.1.1
 mom6                   | (t) geos/v1.1.0
-GEOSgcm_App            | (t) v1.3.8
+GEOSgcm_App            | (t) v1.3.10
 UMD_Etc                | (t) v1.0.3
 CPLFCST_Etc            | (t) v1.0.1
 ```
@@ -65,20 +65,20 @@ $ cd GEOSgcm
 $ mepo init
 Initializing mepo using components.yaml
 $ mepo clone
-env                    | (t) v3.0.0
-cmake                  | (t) v3.2.0
+env                    | (t) v3.0.1
+cmake                  | (t) v3.2.1
 ecbuild                | (t) geos/v1.0.5
 NCEP_Shared            | (t) v1.0.1
-GMAO_Shared            | (t) v1.3.0
-MAPL                   | (t) v2.1.6
+GMAO_Shared            | (t) v1.3.3
+MAPL                   | (t) v2.3.4
 FMS                    | (t) geos/2019.01.02+noaff.1
-GEOSgcm_GridComp       | (t) v1.11.0
+GEOSgcm_GridComp       | (t) v1.11.2
 FVdycoreCubed_GridComp | (t) v1.2.5
 fvdycore               | (t) geos/v1.1.3
 GEOSchem_GridComp      | (t) v1.4.1
 mom                    | (t) geos/5.1.0+1.1.1
 mom6                   | (t) geos/v1.1.0
-GEOSgcm_App            | (t) v1.3.8
+GEOSgcm_App            | (t) v1.3.10
 UMD_Etc                | (t) v1.0.3
 CPLFCST_Etc            | (t) v1.0.1
 $ cd ..
@@ -92,26 +92,29 @@ One of the most useful commands is `mepo status` which presents the current stat
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (b) main
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.0 (DH)
+GEOSgcm_GridComp       | (t) v1.11.2 (DH)
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.8 (DH)
+GEOSgcm_App            | (t) v1.3.10 (DH)
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
-Because we cloned a fixed tag of GEOSgcm, we are on tags (`(t)`). Other things you might see are branches (`(b)`) and hashes (`(h)`) and all are on a detached head (`(DH)`) state.  But as you make operations on the repos, this output will change (see below).
+Because we cloned the `main` branch of GEOSgcm, we are on tags (`(t)`) in all repos *except* the fixture itself, which has `(b) main`. Other things you might see at some point are branches (`(b)`) and hashes (`(h)`). Note that all but the fixture on on a detached head (`(DH)`) state.  But as you make operations on the repos, this output will change (see below).
 
 Note that most `mepo` commands other than `init` and `clone` will work *anywhere* in the multi-repo checkout.
+
+Also, this this was a clone of the `main` branch of GEOSgcm, if you do these same commands at a later date, the tag numbers, etc. might be different as development might have moved forward.
 
 # Building the model
 
@@ -158,12 +161,14 @@ first checkout `develop` branches of components `GEOSgcm_GridComp` and
 $ mepo develop GEOSgcm_GridComp GEOSgcm_App
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
+Checking status...
+GEOSgcm                | (b) main
+env                    | (t) v3.0.1 (DH)
 cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) develop
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
@@ -205,9 +210,8 @@ There are three general branch types:
 
 The `description` is mainly for to help identify the purpose of a feature branch. We recommend that users first file an Issue on the repositories where the feature is going. You can then prepend your feature branch description with the issue number. So let's say you open an issue and it is issue #345, then you can make a branch name like:
 ```
-feature/mathomp4/#345-my-awesome-new-feature
+feature/mathomp4/#345-awesome-new-feature
 ```
-
 
 Now we will checkout a new feature branch
 `feature/<username>/feature-dev` in components `GEOSgcm_GridComp` and
@@ -222,16 +226,18 @@ The above command is equivalent to running the following two commands
 $ mepo branch create feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 $ mepo checkout feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 ```
+
 If you now run `mepo status`, you'll see:
 ```console
 ❯ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
+GEOSgcm                | (b) main
+env                    | (t) v3.0.1 (DH)
 cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
@@ -252,20 +258,21 @@ Another command worth mentioning is `mepo compare` which compares the current st
 $ mepo compare
 Repo                   | Original                         | Current
 ---------------------- | -------------------------------- | -------
-env                    | (t) v3.0.0 (DH)                  | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)                  | (t) v3.2.0 (DH)
+GEOSgcm                | (b) main                         | (b) main
+env                    | (t) v3.0.1 (DH)                  | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)             | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)                  | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)                  | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)                  | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)                  | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH) | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.0 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (t) v1.11.2 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)                  | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)             | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)                  | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)        | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)             | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.8 (DH)                  | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (t) v1.3.10 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)                  | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 ```
@@ -280,12 +287,12 @@ Much like regular git workflow, you now will make your changes and then stage-an
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, not staged
@@ -351,12 +358,12 @@ Now if you run `mepo status` again:
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, staged
@@ -403,12 +410,12 @@ Now another status:
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
