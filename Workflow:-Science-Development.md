@@ -182,9 +182,8 @@ There are three general branch types:
 
 The `description` is mainly for to help identify the purpose of a feature branch. We recommend that users first file an Issue on the repositories where the feature is going. You can then prepend your feature branch description with the issue number. So let's say you open an issue and it is issue #345, then you can make a branch name like:
 ```
-feature/mathomp4/#345-my-awesome-new-feature
+feature/mathomp4/#345-awesome-new-feature
 ```
-
 
 For example, now we will checkout, from detached head, a new feature branch
 `feature/<username>/feature-dev` in components `GEOSgcm_GridComp` and
