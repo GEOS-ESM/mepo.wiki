@@ -30,22 +30,22 @@ A typical mepo workflow can be as follows:
 # Cloning with `mepo`
 ## Clone top level fixture with All-in-One `mepo clone`
 ```console
-$ mepo clone -b v10.16.0 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.0
+$ mepo clone -b v10.16.3 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.3
 Initializing mepo using components.yaml
-env                    | (t) v3.0.0
-cmake                  | (t) v3.2.0
+env                    | (t) v3.0.1
+cmake                  | (t) v3.2.1
 ecbuild                | (t) geos/v1.0.5
 NCEP_Shared            | (t) v1.0.1
-GMAO_Shared            | (t) v1.3.0
-MAPL                   | (t) v2.1.6
+GMAO_Shared            | (t) v1.3.3
+MAPL                   | (t) v2.3.4
 FMS                    | (t) geos/2019.01.02+noaff.1
-GEOSgcm_GridComp       | (t) v1.11.0
+GEOSgcm_GridComp       | (t) v1.11.2
 FVdycoreCubed_GridComp | (t) v1.2.5
 fvdycore               | (t) geos/v1.1.3
 GEOSchem_GridComp      | (t) v1.4.1
 mom                    | (t) geos/5.1.0+1.1.1
 mom6                   | (t) geos/v1.1.0
-GEOSgcm_App            | (t) v1.3.8
+GEOSgcm_App            | (t) v1.3.10
 UMD_Etc                | (t) v1.0.3
 CPLFCST_Etc            | (t) v1.0.1
 ```
@@ -61,26 +61,26 @@ Note that the `mepo clone -b` command is actually a combination of a few `mepo` 
 5. Change back down directory
 
 ```console
-$ git clone -b v10.16.0 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.0
-$ cd v10.16.0
-$ git checkout v10.16.0
+$ git clone -b v10.16.3 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.3
+$ cd v10.16.3
+$ git checkout v10.16.3
 $ mepo init
 Initializing mepo using components.yaml
 $ mepo clone
-env                    | (t) v3.0.0
-cmake                  | (t) v3.2.0
+env                    | (t) v3.0.1
+cmake                  | (t) v3.2.1
 ecbuild                | (t) geos/v1.0.5
 NCEP_Shared            | (t) v1.0.1
-GMAO_Shared            | (t) v1.3.0
-MAPL                   | (t) v2.1.6
+GMAO_Shared            | (t) v1.3.3
+MAPL                   | (t) v2.3.4
 FMS                    | (t) geos/2019.01.02+noaff.1
-GEOSgcm_GridComp       | (t) v1.11.0
+GEOSgcm_GridComp       | (t) v1.11.2
 FVdycoreCubed_GridComp | (t) v1.2.5
 fvdycore               | (t) geos/v1.1.3
 GEOSchem_GridComp      | (t) v1.4.1
 mom                    | (t) geos/5.1.0+1.1.1
 mom6                   | (t) geos/v1.1.0
-GEOSgcm_App            | (t) v1.3.8
+GEOSgcm_App            | (t) v1.3.10
 UMD_Etc                | (t) v1.0.3
 CPLFCST_Etc            | (t) v1.0.1
 $ cd ..
@@ -94,24 +94,25 @@ One of the most useful commands is `mepo status` which presents the current stat
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.0 (DH)
+GEOSgcm_GridComp       | (t) v1.11.2 (DH)
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.8 (DH)
+GEOSgcm_App            | (t) v1.3.10 (DH)
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
-Because we cloned a fixed tag of GEOSgcm, we are on tags (`(t)`). Other things you might see are branches (`(b)`) and hashes (`(h)`) and all are on a detached head (`(DH)`) state.  But as you make operations on the repos, this output will change (see below).
+Because we cloned a fixed tag of GEOSgcm, we are on tags (`(t)`). Other things you might see are branches (`(b)`) and hashes (`(h)`). Note that all are on a detached head (`(DH)`) state.  But as you make operations on the repos, this output will change (see below).
 
 Note that most `mepo` commands other than `init` and `clone` will work *anywhere* in the multi-repo checkout.
 
@@ -202,12 +203,13 @@ If you now run `mepo status`, you'll see:
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
@@ -228,20 +230,21 @@ Another command worth mentioning is `mepo compare` which compares the current st
 $ mepo compare
 Repo                   | Original                         | Current
 ---------------------- | -------------------------------- | -------
-env                    | (t) v3.0.0 (DH)                  | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)                  | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)             | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)                  | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)                  | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)                  | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)                  | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH) | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.0 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (t) v1.11.2 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)                  | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)             | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)                  | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)        | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)             | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.8 (DH)                  | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (t) v1.3.10 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)                  | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 ```
@@ -256,12 +259,13 @@ Much like regular git workflow, you now will make your changes and then stage-an
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, not staged
@@ -327,12 +331,13 @@ Now if you run `mepo status` again:
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
 GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, staged
@@ -378,20 +383,21 @@ Now another status:
 ```console
 $ mepo status
 Checking status...
-env                    | (t) v3.0.0 (DH)
-cmake                  | (t) v3.2.0 (DH)
+GEOSgcm                | (t) v10.16.3 (DH)
+env                    | (t) v3.0.1 (DH)
+cmake                  | (t) v3.2.1 (DH)
 ecbuild                | (t) geos/v1.0.5 (DH)
 NCEP_Shared            | (t) v1.0.1 (DH)
-GMAO_Shared            | (t) v1.3.0 (DH)
-MAPL                   | (t) v2.1.6 (DH)
+GMAO_Shared            | (t) v1.3.3 (DH)
+MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/awesome-new-feature
+GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
@@ -405,27 +411,27 @@ $ mepo push GEOSgcm_GridComp GEOSgcm_App
 ----------
 Pushed: GEOSgcm_GridComp
 ----------
-Branch 'feature/mathomp4/awesome-new-feature' set up to track remote branch 'feature/mathomp4/awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_GridComp.git'.
+Branch 'feature/mathomp4/#345-awesome-new-feature' set up to track remote branch 'feature/mathomp4/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_GridComp.git'.
 Warning: No xauth data; using fake authentication data for X11 forwarding.
 X11 forwarding request failed on channel 0
 remote:
-remote: Create a pull request for 'feature/mathomp4/awesome-new-feature' on GitHub by visiting:
-remote:      https://github.com/GEOS-ESM/GEOSgcm_GridComp/pull/new/feature/mathomp4/awesome-new-feature
+remote: Create a pull request for 'feature/mathomp4/#345-awesome-new-feature' on GitHub by visiting:
+remote:      https://github.com/GEOS-ESM/GEOSgcm_GridComp/pull/new/feature/mathomp4/#345-awesome-new-feature
 remote:
 To github.com:GEOS-ESM/GEOSgcm_GridComp.git
- * [new branch]      feature/mathomp4/awesome-new-feature -> feature/mathomp4/awesome-new-feature
+ * [new branch]      feature/mathomp4/#345-awesome-new-feature -> feature/mathomp4/#345-awesome-new-feature
 ----------
 Pushed: GEOSgcm_App
 ----------
-Branch 'feature/mathomp4/awesome-new-feature' set up to track remote branch 'feature/mathomp4/awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_App.git'.
+Branch 'feature/mathomp4/#345-awesome-new-feature' set up to track remote branch 'feature/mathomp4/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_App.git'.
 Warning: No xauth data; using fake authentication data for X11 forwarding.
 X11 forwarding request failed on channel 0
 remote:
-remote: Create a pull request for 'feature/mathomp4/awesome-new-feature' on GitHub by visiting:
-remote:      https://github.com/GEOS-ESM/GEOSgcm_App/pull/new/feature/mathomp4/awesome-new-feature
+remote: Create a pull request for 'feature/mathomp4/#345-awesome-new-feature' on GitHub by visiting:
+remote:      https://github.com/GEOS-ESM/GEOSgcm_App/pull/new/feature/mathomp4/#345-awesome-new-feature
 remote:
 To github.com:GEOS-ESM/GEOSgcm_App.git
- * [new branch]      feature/mathomp4/awesome-new-feature -> feature/mathomp4/awesome-new-feature
+ * [new branch]      feature/mathomp4/#345-awesome-new-feature -> feature/mathomp4/#345-awesome-new-feature
 ```
 
 # Merging with development
@@ -458,6 +464,6 @@ Finally, go to the remote location (GitHub or similar) of each component and iss
 `mepo` works by reading a list of components (default: components.yaml) and saving it as an internal state. All subsequent mepo commands work off that saved state. At any point during the development stage, the current state can be saved to both a new internal state and a config file by issuing the command
 ```console
 $ mepo save
-Components written to '/Users/mathomp4/Temp/v10.16.0/components-new.yaml'
+Components written to '/Users/mathomp4/Temp/v10.16.3/components-new.yaml'
 ```
 `mepo save` requires that each modified component is on a branch that is synced with remote. A `mepo save`, without a file name, creates `components-new.yaml`, in the directory where the command was run. A new config file name can be specified via `mepo save <new-confile-file.yaml>`.
