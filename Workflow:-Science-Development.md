@@ -53,9 +53,8 @@ CPLFCST_Etc            | (t) v1.0.1
 ### Separate Commands
 Note that the `mepo clone -b` command is actually a combination of a few `mepo` commands. What this does is:
 
-1. Clone from git
+1. Clone from git (with the given tag at `-b`)
 2. Change directory into clone
-3. Checkout the tag
 3. Run `mepo init`
 4. Run `mepo clone`
 5. Change back down directory
@@ -63,7 +62,6 @@ Note that the `mepo clone -b` command is actually a combination of a few `mepo` 
 ```console
 $ git clone -b v10.16.3 git@github.com:GEOS-ESM/GEOSgcm.git v10.16.3
 $ cd v10.16.3
-$ git checkout v10.16.3
 $ mepo init
 Initializing mepo using components.yaml
 $ mepo clone
