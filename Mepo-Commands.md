@@ -2,6 +2,44 @@ mepo provides many different commands for working with a multi-repository fixtur
 
 Note that all the below commands support a `-h` or `--help` option that returns the usage for that subcommand. For clarity, this option is not listed here.
 
+Table of Contents
+=================
+
+   * [init](#init)
+   * [clone](#clone)
+   * [list](#list)
+   * [status](#status)
+   * [diff](#diff)
+   * [checkout](#checkout)
+   * [checkout-if-exists](#checkout-if-exists)
+   * [branch](#branch)
+      * [branch list](#branch-list)
+      * [branch create](#branch-create)
+      * [branch delete](#branch-delete)
+   * [develop](#develop)
+   * [compare](#compare)
+   * [whereis](#whereis)
+   * [stage](#stage)
+   * [unstage](#unstage)
+   * [commit](#commit)
+   * [push](#push)
+   * [save](#save)
+   * [tag](#tag)
+      * [tag list](#tag-list)
+      * [tag create](#tag-create)
+      * [tag delete](#tag-delete)
+   * [stash](#stash)
+      * [stash push](#stash-push)
+      * [stash list](#stash-list)
+      * [stash pop](#stash-pop)
+      * [stash apply](#stash-apply)
+      * [stash show](#stash-show)
+   * [fetch](#fetch)
+   * [fetch-all](#fetch-all)
+   * [pull](#pull)
+   * [pull-all](#pull-all)
+   * [restore-state](#restore-state)
+
 # init
 
 Initialize mepo based on `<config-file>`
