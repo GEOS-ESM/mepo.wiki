@@ -1,6 +1,6 @@
 mepo provides a few helper shell functions to make things easier
 
-## mepo-cd
+# mepo-cd
 
 `mepo-cd` is a helper shell function (alias in csh) that uses `mepo whereis` information to move you around the repositories. So for example:
 ```console
@@ -30,11 +30,11 @@ CPLFCST_Etc            | src/Applications/@CPLFCST_Etc
 ```
 Running `mepo-cd FMS` is equivalent to `cd $(mepo whereis FMS)` (and indeed is run as such in the function).
 
-### Bare mepo-cd
+## Bare mepo-cd
 
 In zsh and bash, running just `mepo-cd` will bring you back to the root of the fixture. It's equivalent to `mepo-cd GEOSgcm` say, for, the GEOSgcm fixture. Note though that due to limitation of csh/tcsh, this does not work there.
 
-### Bash
+## Bash
 
 For bash, one should source the `mepo-cd.bash` script in the `etc/` directory of mepo in their `.bashrc`:
 ```
@@ -42,18 +42,18 @@ For bash, one should source the `mepo-cd.bash` script in the `etc/` directory of
 ```
 This adds a `mepo-cd` function to the shell.
 
-#### NCCS
+### NCCS
 
 ```
 [ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.bash ] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.bash
 ```
 
-#### NAS
+### NAS
 ```
 [ -f /nobackup/gmao_SIteam/mepo/etc/mepo-cd.bash ] && source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.bash
 ```
 
-### Zsh
+## Zsh
 
 For zsh, one should source the `mepo-cd.zsh` script in the `etc/` directory of mepo in their `.zshrc`:
 ```
@@ -61,20 +61,19 @@ For zsh, one should source the `mepo-cd.zsh` script in the `etc/` directory of m
 ```
 This adds a `mepo-cd` function to the shell.
 
-#### NCCS
+### NCCS
 
 ```
 [[ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.zsh ]] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.zsh
 ```
 
-#### NAS
+### NAS
 
 ```
 [[ -f /nobackup/gmao_SIteam/mepo/etc/mepo-cd.zsh ]] && source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.zsh
 ```
 
-
-### csh/tcsh
+## csh/tcsh
 
 For csh and tcsh, one would add to `.cshrc` or `.tcshrc`:
 ```
@@ -82,26 +81,36 @@ source /path/to/mepo/etc/mepo-cd.csh
 ```
 Note that since csh and tcsh do not support shell functions, this defines an _alias_. It does not have as much power as the bash/zsh functions (for example, you cannot run `mepo-cd` by itself. It requires an argument.)
 
-#### NCCS
+### NCCS
 ```
 source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.csh
 ```
 
-#### NAS
+### NAS
 ```
 source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.csh
 ```
 
-## mepo completion
+# mepo completion
 
 A _very_ limited bash completion script can be found in the `mepo/etc/` folder as well. It is not very complete, but we would gladly accept any enhancements from users. 
 
-### bash
+## bash
 ```
 [ -f /path/to/mepo/etc/mepo-completion.bash ] && source /path/to/mepo/etc/mepo-completion.bash
 ```
+### NCCS
 
-### zsh
+```
+[ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-completion.bash ] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-completion.bash
+```
+
+### NAS
+```
+[ -f /nobackup/gmao_SIteam/mepo/etc/mepo-completion.bash ] && source /nobackup/gmao_SIteam/mepo/etc/mepo-completion.bash
+```
+
+## zsh
 ```
 [[ -f /path/to/mepo/etc/mepo-completion.bash ]] && source /path/to/mepo/etc/mepo-completion.bash
 ```
@@ -110,3 +119,14 @@ zsh users might have to add:
 autoload -Uz bashcompinit && bashcompinit
 ```
 before sourcing the bash completion script.
+
+### NCCS
+
+```
+[[ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-completion.bash ]] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-completion.bash
+```
+
+### NAS
+```
+[[ -f /nobackup/gmao_SIteam/mepo/etc/mepo-completion.bash ]] && source /nobackup/gmao_SIteam/mepo/etc/mepo-completion.bash
+```
