@@ -42,6 +42,17 @@ For bash, one should source the `mepo-cd.bash` script in the `etc/` directory of
 ```
 This adds a `mepo-cd` function to the shell.
 
+#### NCCS
+
+```
+[ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.bash ] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.bash
+```
+
+#### NAS
+```
+[ -f /nobackup/gmao_SIteam/mepo/etc/mepo-cd.bash ] && source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.bash
+```
+
 ### Zsh
 
 For zsh, one should source the `mepo-cd.zsh` script in the `etc/` directory of mepo in their `.zshrc`:
@@ -50,6 +61,19 @@ For zsh, one should source the `mepo-cd.zsh` script in the `etc/` directory of m
 ```
 This adds a `mepo-cd` function to the shell.
 
+#### NCCS
+
+```
+[[ -f /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.zsh ]] && source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.zsh
+```
+
+#### NAS
+
+```
+[[ -f /nobackup/gmao_SIteam/mepo/etc/mepo-cd.zsh ]] && source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.zsh
+```
+
+
 ### csh/tcsh
 
 For csh and tcsh, one would add to `.cshrc` or `.tcshrc`:
@@ -57,6 +81,16 @@ For csh and tcsh, one would add to `.cshrc` or `.tcshrc`:
 source /path/to/mepo/etc/mepo-cd.csh
 ```
 Note that since csh and tcsh do not support shell functions, this defines an _alias_. It does not have as much power as the bash/zsh functions (for example, you cannot run `mepo-cd` by itself. It requires an argument.)
+
+#### NCCS
+```
+source /discover/swdev/gmao_SIteam/mepo/etc/mepo-cd.csh
+```
+
+#### NAS
+```
+source /nobackup/gmao_SIteam/mepo/etc/mepo-cd.csh
+```
 
 ## mepo completion
 
