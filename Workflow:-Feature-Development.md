@@ -1,6 +1,6 @@
 Developer starts development of a new feature on some fixture (e.g.
 `GEOSgcm`). Changes are required in components `GEOSgcm_GridComp` and
-`GEOSgcm_App`. This is very similar to the [science development workflow](https://github.com/mepo/wiki/Workflow:-science-development), but here we can start on the `develop` track, instead of starting from an approved tag. 
+`GEOSgcm_App`. This is very similar to the [science development workflow](https://github.com/GEOS-ESM/mepo/wiki/Workflow:-Science-Development), but here we can start on the `develop` track, instead of starting from an approved tag. 
 
 A typical mepo workflow can be as follows:
 
