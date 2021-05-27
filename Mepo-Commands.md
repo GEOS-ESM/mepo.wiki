@@ -22,13 +22,11 @@ Table of Contents
 	* [develop](#develop)
 	* [diff](#diff)
 	* [fetch](#fetch)
-	* [fetch-all](#fetch-all)
 	* [init](#init)
 	* [list](#list)
 	* [pull](#pull)
 	* [pull-all](#pull-all)
 	* [push](#push)
-	* [push-all](#push-all)
 	* [restore-state](#restore-state)
 	* [save](#save)
 	* [stage](#stage)
@@ -345,36 +343,18 @@ mepo diff [-h] [--name-only] [--staged] [comp-name [comp-name ...]]
   --staged     Show diff of staged changes
 ```
 ## fetch
-Download objects and refs from in component `comp-name`. Specifying --all causes all remotes to be fetched.
+Download objects and refs from in component `comp-name`. If no components listed, fetches from all
 ### Usage
 
 
 ```
-mepo fetch [-h] [--all] [-p] [-t] [-f] comp-name [comp-name ...]
+mepo fetch [-h] [--all] [-p] [-t] [-f] [comp-name [comp-name ...]]
 ```
 ### Positional Arguments
 
 
 ```
   comp-name    Components to fetch in
-```
-### Optional Arguments
-
-
-```
-  -h, --help   show this help message and exit
-  --all        Fetch all remotes.
-  -p, --prune  Prune remote branches.
-  -t, --tags   Fetch tags.
-  -f, --force  Force action.
-```
-## fetch-all
-Download objects and refs from all components. Specifying --all causes all remotes to be fetched.
-### Usage
-
-
-```
-mepo fetch-all [-h] [--all] [-p] [-t] [-f]
 ```
 ### Optional Arguments
 
@@ -464,20 +444,6 @@ mepo push [-h] comp-name [comp-name ...]
 
 ```
   comp-name   Component to push to remote
-```
-### Optional Arguments
-
-
-```
-  -h, --help  show this help message and exit
-```
-## push-all
-Push local commits remote for all components. Use mepo tag push to push tags
-### Usage
-
-
-```
-mepo push-all [-h]
 ```
 ### Optional Arguments
 
