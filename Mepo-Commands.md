@@ -1,525 +1,782 @@
-mepo provides many different commands for working with a multi-repository fixture. 
 
-Note that all the below commands support a `-h` or `--help` option that returns the usage for that subcommand. For clarity, this option is not listed here.
+
+
 
 Table of Contents
 =================
 
-   * [init](#init)
-   * [clone](#clone)
-   * [list](#list)
-   * [status](#status)
-   * [diff](#diff)
-   * [checkout](#checkout)
-   * [checkout-if-exists](#checkout-if-exists)
-   * [branch](#branch)
-      * [branch list](#branch-list)
-      * [branch create](#branch-create)
-      * [branch delete](#branch-delete)
-   * [develop](#develop)
-   * [compare](#compare)
-   * [whereis](#whereis)
-   * [stage](#stage)
-   * [unstage](#unstage)
-   * [commit](#commit)
-   * [push](#push)
-   * [save](#save)
-   * [tag](#tag)
-      * [tag list](#tag-list)
-      * [tag create](#tag-create)
-      * [tag delete](#tag-delete)
-   * [stash](#stash)
-      * [stash push](#stash-push)
-      * [stash list](#stash-list)
-      * [stash pop](#stash-pop)
-      * [stash apply](#stash-apply)
-      * [stash show](#stash-show)
-   * [fetch](#fetch)
-   * [fetch-all](#fetch-all)
-   * [pull](#pull)
-   * [pull-all](#pull-all)
-   * [restore-state](#restore-state)
+* [Overview](#overview)
+* [Commands](#commands)
+	* [branch create](#branch-create)
+	* [branch delete](#branch-delete)
+	* [branch list](#branch-list)
+	* [checkout](#checkout)
+	* [checkout-if-exists](#checkout-if-exists)
+	* [clone](#clone)
+	* [commit](#commit)
+	* [compare](#compare)
+	* [config delete](#config-delete)
+	* [config get](#config-get)
+	* [config print](#config-print)
+	* [config set](#config-set)
+	* [develop](#develop)
+	* [diff](#diff)
+	* [fetch](#fetch)
+	* [fetch-all](#fetch-all)
+	* [init](#init)
+	* [list](#list)
+	* [pull](#pull)
+	* [pull-all](#pull-all)
+	* [push](#push)
+	* [push-all](#push-all)
+	* [restore-state](#restore-state)
+	* [save](#save)
+	* [stage](#stage)
+	* [stash apply](#stash-apply)
+	* [stash list](#stash-list)
+	* [stash pop](#stash-pop)
+	* [stash push](#stash-push)
+	* [stash show](#stash-show)
+	* [status](#status)
+	* [tag create](#tag-create)
+	* [tag delete](#tag-delete)
+	* [tag list](#tag-list)
+	* [tag push](#tag-push)
+	* [unstage](#unstage)
+	* [whereis](#whereis)
 
-# init
+# Overview
 
-Initialize mepo based on `<config-file>`
 
-## Usage
-```
-mepo init [-h] [--config [config-file]]
-```
-## Optional arguments
 
-`--config [config-file]` 
-* default: `components.yaml`
+mepo provides many different commands for working with a multi-repository fixture.
 
-# clone
+Note that all the below commands support a `-h` or `--help` option that returns the usage for that subcommand. For clarity, this option is not listed here.
 
-Clone repositories.
-
-## Usage
-```
-mepo clone [-h] [--branch [name]] [--config [config-file]] [URL] [directory]
-```
-## Positional arguments:
-`URL`
-* URL to clone
-
-`directory`
-* Directory to clone into (Only allowed with URL!)
-
-## Optional arguments:
-`--branch [name], -b [name]`
-* Branch/tag of URL to initially clone (Only allowed with URL!)
-
-`--config [config-file]`
-* Configuration file (ignored if init already called, default: `components.yaml`)
-
-# list
-
-List all components that are being tracked
-
-## Usage
-```
-mepo list [-h]
-```
-
-# status
-
-Check current status of all components
-
-## Usage
-
-```
-usage: mepo status [-h]
-```
-
-# diff
-
-Diff components
-
-## Usage
-```
-mepo diff [-h] [--name-only] [--staged] [comp-name [comp-name ...]]
-```
-## Positional arguments
-  `comp-name`    
-* Component to list branches in (if not provided, diff all components)
-
-## Optional arguments
-
-`--name-only`
-* Show only names of changed files
-
-`--staged`
-* Show diff of staged changes
-
-# checkout
-
-Switch to branch `<branch-name>` in component `<comp-name>`. Specifying `-b` causes the branch `<branch-name>` to be created in the specified component(s).
-
-## Usage
-
-```
-mepo checkout [-h] [-b] branch-name comp-name [comp-name ...]
-```
-
-## Positional arguments:
-`branch-name`
-
-`comp-name`
-
-## Optional arguments:
-
-`-b`           
-* create the branch
-
-# checkout-if-exists
-
-Switch to branch `<branch-name>` in any component where it is present.
-
-## Usage
-```
-mepo checkout-if-exists [-h] [--quiet] [--dry-run] branch-name
-```
-
-## Positional arguments:
-`branch-name`
-
-## Optional arguments:
-`--quiet`        
-* Suppress found messages
-
-`--dry-run, -n`  
-* Dry-run only (lists repos where branch exists)
-
-# branch
-
-Runs branch commands. Has three subcommands: list, create, delete
-
-## branch list
-
-List local branches. If no component is specified, runs over all components
-
-### Usage
-```
-mepo branch list [-h] [-a] [comp-name [comp-name ...]]
-```
-### Positional arguments
-`comp-name`   
-* Component to list branches in
-
-### Optional arguments
-
-`-a, --all`   
-* list all (local+remote) branches
+# Commands
 
 ## branch create
-
-Create branch `<branch-name>` in component `<comp-name>`
-
+Create branch <branch-name> in component <comp-name>
 ### Usage
+
+
 ```
 mepo branch create [-h] branch-name comp-name [comp-name ...]
 ```
+### Positional Arguments
 
-### Positional arguments
-`branch-name`
-* Name of branch
 
-`comp-name`    
-* Component to create branches in
+```
+  branch-name  Name of branch
+  comp-name    Component to create branches in
+```
+### Optional Arguments
 
+
+```
+  -h, --help   show this help message and exit
+```
 ## branch delete
-
-Delete branch `<branch-name>` in component `<comp-name>`
-
+Delete branch <branch-name> in component <comp-name>
 ### Usage
+
+
 ```
 mepo branch delete [-h] [--force] branch-name comp-name [comp-name ...]
 ```
+### Positional Arguments
 
-### Positional arguments
-`branch-name`
-* Name of branch
 
-`comp-name`
-* Component to delete branches in
-
-### Optional arguments
-`--force`      
-* Delete branch even if it has not been fully merged
-
-# develop
-
-Checkout current version of 'develop' branches of specified components
-
-## Usage
 ```
-mepo develop [-h] comp-name [comp-name ...]
+  branch-name  Name of branch
+  comp-name    Component to delete branches in
 ```
+### Optional Arguments
 
-## Positional arguments
-`comp-name`
-* Name of component
 
-# compare
+```
+  -h, --help   show this help message and exit
+  --force      Delete branch even if it has not been fully merged
+```
+## branch list
+List local branches. If no component is specified, runs over all components
+### Usage
 
+
+```
+mepo branch list [-h] [-a] [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Component to list branches in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+  -a, --all   list all (local+remote) branches
+```
+## checkout
+Switch to branch `branch-name` in component `comp-name`. Specifying `-b` causes the branch `branch-name` to be created in the specified component(s).
+### Usage
+
+
+```
+mepo checkout [-h] [-b] [-q] branch-name comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  branch-name  Name of branch
+  comp-name    Components to checkout branch in
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  -b           create the branch
+  -q, --quiet  Suppress prints
+```
+## checkout-if-exists
+Switch to branch `branch-name` in any component where it is present.
+### Usage
+
+
+```
+mepo checkout-if-exists [-h] [-q] [-n] branch-name
+```
+### Positional Arguments
+
+
+```
+  branch-name    Name of branch
+```
+### Optional Arguments
+
+
+```
+  -h, --help     show this help message and exit
+  -q, --quiet    Suppress prints
+  -n, --dry-run  Dry-run only (lists repos where branch exists)
+```
+## clone
+Clone repositories.
+### Usage
+
+
+```
+mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]] [--allrepos] [URL] [directory]
+```
+### Positional Arguments
+
+
+```
+  URL                   URL to clone
+  directory             Directory to clone into (Only allowed with URL!)
+```
+### Optional Arguments
+
+
+```
+  -h, --help            show this help message and exit
+  --branch [name], -b [name]
+                        Branch/tag of URL to initially clone (Only allowed with URL!)
+  --config [config-file]
+                        Configuration file (ignored if init already called)
+  --style [style-type]  Style of directory file, default: prefix, allowed options: naked, prefix, postfix (ignored if init already called)
+  --allrepos            Must be passed with -b/--branch. When set, it not only checkouts out the branch/tag for the fixture, but for all the subrepositories as well.
+```
+## commit
+Commit staged files in the specified components
+### Usage
+
+
+```
+mepo commit [-h] [-a] [-m message] comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  comp-name             Component to commit file in
+```
+### Optional Arguments
+
+
+```
+  -h, --help            show this help message and exit
+  -a, --all             Stage all tracked files and then commit
+  -m message, --message message
+                        Message to commit with
+```
+## compare
 Compare current and original states of all components
+### Usage
 
-## Usage
+
 ```
 mepo compare [-h]
 ```
+### Optional Arguments
 
-# whereis
 
-Get the location of component <comp-name> relative to my current location. If `<comp-name>` is not present, get the relative locations of ALL
-components.
-
-## Usage
 ```
-mepo whereis [-h] [comp-name]
+  -h, --help  show this help message and exit
 ```
+## config delete
+Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to delete an `alias` `st` You would run `mepo config delete alias.st`
+### Usage
 
-## Positional arguments
-`comp-name`
-* Name of component
 
-# stage
-
-Stage modified & untracked files in the specified component(s)
-
-## Usage
 ```
-mepo stage [-h] [--untracked] comp-name [comp-name ...]
+mepo config delete [-h] entry
 ```
+### Positional Arguments
 
-## Positional arguments
-`comp-name`    
-* Component to stage file in
 
-## Optional arguments
-`--untracked`  
-* stage untracked files as well
-
-# unstage
-
-Un-stage staged files. If a component is specified, files are un-staged only for that component.
-
-## Usage
 ```
-mepo unstage [-h] [comp-name [comp-name ...]]
+  entry       Entry to delete.
 ```
+### Optional Arguments
 
-## Positional arguments
-`comp-name`   
-* Name of component
 
-# commit
-
-Commit staged files in the specified components
-
-## Usage
 ```
-mepo commit [-h] [-m message] comp-name [comp-name ...]
+  -h, --help  show this help message and exit
 ```
+## config get
+Get config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to get an `alias` `st` You would run `mepo config get alias.st`
+### Usage
 
-## Positional arguments
-`comp-name`             
-* Component to commit in
 
-## Optional arguments
-`-m message, --message message`
-* Commit with <message> (if not provided `$GITEDITOR` will be launched)
-
-# push
-
-Push local commits or tags to remote
-
-## Usage
 ```
-mepo push [-h] [--tags] comp-name [comp-name ...]
+mepo config get [-h] entry
 ```
+### Positional Arguments
 
-## Positional arguments
-`comp-name`   
-* Component to push to remote
 
-## Optional arguments
-`--tags`
-* push tags
+```
+  entry       Entry to display.
+```
+### Optional Arguments
 
-# save
 
+```
+  -h, --help  show this help message and exit
+```
+## config print
+Print contents of `.mepoconfig`
+### Usage
+
+
+```
+mepo config print [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## config set
+Set config `entry` to `value` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to set an `alias` for `status` of `st` You would run `mepo config set alias.st status`
+### Usage
+
+
+```
+mepo config set [-h] entry value
+```
+### Positional Arguments
+
+
+```
+  entry       Entry to set.
+  value       Value to set entry to.
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## develop
+Checkout current version of 'develop' branches of specified components
+### Usage
+
+
+```
+mepo develop [-h] [-q] comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  comp-name    Component(s) to checkout development branches
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  -q, --quiet  Suppress prints
+```
+## diff
+Diff all components
+### Usage
+
+
+```
+mepo diff [-h] [--name-only] [--staged] [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  comp-name    Component to list branches in
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  --name-only  Show only names of changed files
+  --staged     Show diff of staged changes
+```
+## fetch
+Download objects and refs from in component `comp-name`. Specifying --all causes all remotes to be fetched.
+### Usage
+
+
+```
+mepo fetch [-h] [--all] [-p] [-t] [-f] comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  comp-name    Components to fetch in
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  --all        Fetch all remotes.
+  -p, --prune  Prune remote branches.
+  -t, --tags   Fetch tags.
+  -f, --force  Force action.
+```
+## fetch-all
+Download objects and refs from all components. Specifying --all causes all remotes to be fetched.
+### Usage
+
+
+```
+mepo fetch-all [-h] [--all] [-p] [-t] [-f]
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  --all        Fetch all remotes.
+  -p, --prune  Prune remote branches.
+  -t, --tags   Fetch tags.
+  -f, --force  Force action.
+```
+## init
+Initialize mepo based on `config-file`
+### Usage
+
+
+```
+mepo init [-h] [--config [config-file]] [--style [style-type]]
+```
+### Optional Arguments
+
+
+```
+  -h, --help            show this help message and exit
+  --config [config-file]
+                        default: components.yaml
+  --style [style-type]  Style of directory file, default: prefix, allowed options: naked, prefix, postfix
+```
+## list
+List all components that are being tracked
+### Usage
+
+
+```
+mepo list [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## pull
+Pull branches of specified components
+### Usage
+
+
+```
+mepo pull [-h] comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Components to pull in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## pull-all
+Pull branches of all components (only those in non-detached HEAD state)
+### Usage
+
+
+```
+mepo pull-all [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## push
+Push local commits to remote for specified component. Use mepo tag push to push tags
+### Usage
+
+
+```
+mepo push [-h] comp-name [comp-name ...]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Component to push to remote
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## push-all
+Push local commits remote for all components. Use mepo tag push to push tags
+### Usage
+
+
+```
+mepo push-all [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## restore-state
+Restores all components to the last saved state.
+### Usage
+
+
+```
+mepo restore-state [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## save
 Save current state in a yaml config file
+### Usage
 
-## Usage
+
 ```
 mepo save [-h] [config-file]
 ```
-## Positional arguments
-`config-file`
-* default: components-new.yaml
+### Positional Arguments
 
 
-# tag
+```
+  config-file  default: components-new.yaml
+```
+### Optional Arguments
 
-Runs tag commands. Has three subcommands: list, create, delete
 
-## tag list
-
-List tags. If no component is specified, runs over all components
-
+```
+  -h, --help   show this help message and exit
+```
+## stage
+Stage modified & untracked files in the specified component(s)
 ### Usage
+
+
 ```
-mepo tag list [-h] [comp-name [comp-name ...]]
+mepo stage [-h] [--untracked] comp-name [comp-name ...]
 ```
-### Positional arguments
-`comp-name`   
-* Component to list tags in
+### Positional Arguments
 
-## tag create
 
-Create tag `<tag-name>` in component `<comp-name>`
+```
+  comp-name    Component to stage file in
+```
+### Optional Arguments
 
+
+```
+  -h, --help   show this help message and exit
+  --untracked  Stage untracked files as well
+```
+## stash apply
+apply stash in component <comp-name>
 ### Usage
+
+
 ```
-mepo tag create [-h] [-a] [-m message] tag-name comp-name [comp-name ...]
+mepo stash apply [-h] comp-name [comp-name ...]
 ```
+### Positional Arguments
 
-### Positional arguments
-`tag-name`
-* Name of the tag
 
-`comp-name`             
-* Component to create tags in
+```
+  comp-name   Component to apply stash in
+```
+### Optional Arguments
 
-### Optional arguments
-`-a, --annotate`        
-* Make an annotated tag
-  
-`-m message, --message message`
-* Message for the tag
 
-## tag delete
-
-Delete tag `<tag-name>` in component `<comp-name>`
-
+```
+  -h, --help  show this help message and exit
+```
+## stash list
+List local stashes of all components
 ### Usage
+
+
 ```
-mepo tag delete [-h] tag-name comp-name [comp-name ...]
+mepo stash list [-h]
 ```
+### Optional Arguments
 
-### Positional arguments
-`tag-name`
-* Name of tag
 
-`comp-name`
-* Component to delete tags in
+```
+  -h, --help  show this help message and exit
+```
+## stash pop
+Pop stash in component <comp-name>
+### Usage
 
-# stash
 
-Runs stash commands. Has five subcommands: push, list, pop, apply, show
+```
+mepo stash pop [-h] comp-name [comp-name ...]
+```
+### Positional Arguments
 
+
+```
+  comp-name   Component to pop stash in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
 ## stash push
-
-Push (create) stash in component `<comp-name>`
-
+Push (create) stash in component <comp-name>
 ### Usage
+
 
 ```
 mepo stash push [-h] [-m message] comp-name [comp-name ...]
 ```
+### Positional Arguments
 
-### Positional arguments
-`comp-name`             
-* Component to push stash in
 
-### Optional arguments
-`-m message, --message message`
-* Message for the stash
-
-## stash list
-
-List local stashes of all components
-
-### Usage
 ```
-mepo stash list [-h]
+  comp-name             Component to push stash in
 ```
+### Optional Arguments
 
-## stash pop
 
-Pop stash in component `<comp-name>`
-
-### Usage
 ```
-mepo stash pop [-h] comp-name [comp-name ...]
+  -h, --help            show this help message and exit
+  -m message, --message message
+                        Message for the stash
 ```
-
-### Positional arguments
-`comp-name`   
-* Component to pop stash in
-
-## stash apply
-
-apply stash in component `<comp-name>`
-
-### Usage
-```
-mepo stash apply [-h] comp-name [comp-name ...]
-```
-### Positional arguments
-`comp-name`   
-* Component to apply stash in
-
 ## stash show
-
-Show stash in component `<comp-name>`
-
+show stash in component <comp-name>
 ### Usage
+
+
 ```
 mepo stash show [-h] [-p] comp-name [comp-name ...]
 ```
+### Positional Arguments
 
-### Positional arguments
-`comp-name`    
-* Component to show stash in
 
-### Optional arguments
-`-p, --patch`  
-* Message for the stash
-
-# fetch
-
-Download objects and refs from in component `<comp-name>`. Specifying `--all` causes all remotes to be fetched.
-
-## Usage
 ```
-mepo fetch [-h] [--all] [--prune] [--tags] comp-name [comp-name ...]
+  comp-name    Component to show stash in
 ```
+### Optional Arguments
 
-## Positional arguments
-`comp-name`
-* Name of component
 
-## Optional arguments
-`--all`        
-* Fetch all remotes.
-
-`--prune, -p`
-* Prune remote branches.
-
-`--tags, -t`   
-* Fetch tags.
-
-# fetch-all
-
-Download objects and refs from all components. Specifying `--all` causes all remotes to be fetched.
-
-## Usage
 ```
-mepo fetch-all [-h] [--all] [--prune] [--tags]
+  -h, --help   show this help message and exit
+  -p, --patch  Message for the stash
 ```
+## status
+Check current status of all components
+### Usage
 
-## Optional arguments
-`--all`        
-* Fetch all remotes.
 
-`--prune, -p`
-* Prune remote branches.
-
-`--tags, -t`   
-* Fetch tags.
-
-# pull
-
-Pull branches of specified components
-
-## Usage
 ```
-mepo pull [-h] comp-name [comp-name ...]
+mepo status [-h]
 ```
+### Optional Arguments
 
-## Positional arguments
-`comp-name`
-* Name of component
 
-# pull-all
-
-Pull branches of all components (only those in non-detached HEAD state)
-
-## Usage
 ```
-mepo pull-all [-h]
+  -h, --help  show this help message and exit
 ```
+## tag create
+Create tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+### Usage
 
-# restore-state
 
-Restores all components to the last saved state.
-
-## Usage
 ```
-mepo restore-state [-h]
+mepo tag create [-h] [-a] [-m message] tag-name [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  tag-name              Name of tag
+  comp-name             Component to create tags in
+```
+### Optional Arguments
+
+
+```
+  -h, --help            show this help message and exit
+  -a, --annotate        Make an annotated tag
+  -m message, --message message
+                        Message for the tag
+```
+## tag delete
+Delete tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+### Usage
+
+
+```
+mepo tag delete [-h] tag-name [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  tag-name    Name of tag
+  comp-name   Component to delete tags in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## tag list
+List tags. If no component is specified, runs over all components
+### Usage
+
+
+```
+mepo tag list [-h] [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Component to list tags in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## tag push
+Push tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+### Usage
+
+
+```
+mepo tag push [-h] [-f] tag-name [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  tag-name     Name of tag
+  comp-name    Component to push tags in
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  -f, --force  Force push (be careful!)
+```
+## unstage
+Un-stage staged files. If a component is specified, files are un-staged only for that component.
+### Usage
+
+
+```
+mepo unstage [-h] [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Component to unstage in
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
+## whereis
+Get the location of component `comp-name` relative to my current location. If `comp-name` is not present, get the relative locations of ALL components.
+### Usage
+
+
+```
+mepo whereis [-h] [comp-name]
+```
+### Positional Arguments
+
+
+```
+  comp-name   Component to get location of
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
 ```
