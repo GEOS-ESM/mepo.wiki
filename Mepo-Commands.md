@@ -51,8 +51,6 @@ Table of Contents
 
 mepo provides many different commands for working with a multi-repository fixture.
 
-Note that all the below commands support a `-h` or `--help` option that returns the usage for that subcommand. For clarity, this option is not listed here.
-
 # Commands
 
 ## branch create
