@@ -116,12 +116,12 @@ mepo branch list [-h] [-a] [comp-name [comp-name ...]]
   -a, --all   list all (local+remote) branches
 ```
 ## checkout
-Switch to branch `branch-name` in component `comp-name`. Specifying `-b` causes the branch `branch-name` to be created in the specified component(s).
+Switch to branch/tag `branch-name` in component `comp-name`. If no components listed, checkout from all. Specifying `-b` causes the branch `branch-name` to be created in the specified component(s). NOTE: the -b option *requires* components to be
 ### Usage
 
 
 ```
-mepo checkout [-h] [-b] [-q] branch-name comp-name [comp-name ...]
+mepo checkout [-h] [-b] [-q] branch-name [comp-name [comp-name ...]]
 ```
 ### Positional Arguments
 
@@ -403,19 +403,20 @@ Pull branches of specified components
 
 
 ```
-mepo pull [-h] comp-name [comp-name ...]
+mepo pull [-h] [-q] comp-name [comp-name ...]
 ```
 ### Positional Arguments
 
 
 ```
-  comp-name   Components to pull in
+  comp-name    Components to pull in
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help  show this help message and exit
+  -h, --help   show this help message and exit
+  -q, --quiet  Suppress prints
 ```
 ## pull-all
 Pull branches of all components (only those in non-detached HEAD state)
@@ -423,13 +424,14 @@ Pull branches of all components (only those in non-detached HEAD state)
 
 
 ```
-mepo pull-all [-h]
+mepo pull-all [-h] [-q]
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help  show this help message and exit
+  -h, --help   show this help message and exit
+  -q, --quiet  Suppress prints
 ```
 ## push
 Push local commits to remote for specified component. Use mepo tag push to push tags
