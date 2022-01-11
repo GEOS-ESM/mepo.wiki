@@ -332,21 +332,23 @@ Diff all components
 
 
 ```
-mepo diff [-h] [--name-only] [--staged] [comp-name [comp-name ...]]
+mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [comp-name [comp-name ...]]
 ```
 ### Positional Arguments
 
 
 ```
-  comp-name    Component to list branches in
+  comp-name             Component to list branches in
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help   show this help message and exit
-  --name-only  Show only names of changed files
-  --staged     Show diff of staged changes
+  -h, --help            show this help message and exit
+  --name-only           Show only names of changed files
+  --name-status         Show name-status of changed files
+  --ignore-permissions  Tells command to ignore changes in file permissions.
+  --staged              Show diff of staged changes
 ```
 ## fetch
 Download objects and refs from in component `comp-name`. If no components listed, fetches from all
@@ -617,13 +619,14 @@ Check current status of all components
 
 
 ```
-mepo status [-h]
+mepo status [-h] [--ignore-permissions]
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help  show this help message and exit
+  -h, --help            show this help message and exit
+  --ignore-permissions  Tells command to ignore changes in file permissions.
 ```
 ## tag create
 Create tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
@@ -739,17 +742,18 @@ relative locations of ALL components.
 
 
 ```
-mepo whereis [-h] [comp-name]
+mepo whereis [-h] [-i] [comp-name]
 ```
 ### Positional Arguments
 
 
 ```
-  comp-name   Component to get location of
+  comp-name          Component to get location of
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help  show this help message and exit
+  -h, --help         show this help message and exit
+  -i, --ignore-case  Ignore case for whereis
 ```
