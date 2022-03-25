@@ -214,18 +214,21 @@ mepo commit [-h] [-a] [-m message] comp-name [comp-name ...]
                         Message to commit with
 ```
 ## compare
-Compare current and original states of all components
+Compare current and original states of all components. Will only show differing repos unless --all is passed in
 ### Usage
 
 
 ```
-mepo compare [-h]
+mepo compare [-h] [--all] [--nocolor] [--wrap]
 ```
 ### Optional Arguments
 
 
 ```
   -h, --help  show this help message and exit
+  --all       Show all repos, not only differing repos
+  --nocolor   Tells command to not display colors.
+  --wrap      Tells command to ignore terminal size and wrap
 ```
 ## config delete
 Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So
@@ -619,7 +622,7 @@ Check current status of all components
 
 
 ```
-mepo status [-h] [--ignore-permissions]
+mepo status [-h] [--ignore-permissions] [--nocolor]
 ```
 ### Optional Arguments
 
@@ -627,6 +630,7 @@ mepo status [-h] [--ignore-permissions]
 ```
   -h, --help            show this help message and exit
   --ignore-permissions  Tells command to ignore changes in file permissions.
+  --nocolor             Tells status to not display colors.
 ```
 ## tag create
 Create tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
