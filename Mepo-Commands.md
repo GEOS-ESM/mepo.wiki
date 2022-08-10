@@ -116,8 +116,7 @@ mepo branch list [-h] [-a] [comp-name [comp-name ...]]
   -a, --all   list all (local+remote) branches
 ```
 ## checkout
-Switch to branch/tag `branch-name` in component `comp-name`. If no components listed, checkout from all. Specifying `-b`
- causes the branch `branch-name` to be created and checked out.
+Switch to branch/tag `branch-name` in component `comp-name`. If no components listed, checkout from all. Specifying `-b` causes the branch `branch-name` to be created and checked out.
 ### Usage
 
 
@@ -141,18 +140,18 @@ mepo checkout [-h] [-b] [-q] [--detach] branch-name [comp-name [comp-name ...]]
   --detach     Detach upon checkout
 ```
 ## checkout-if-exists
-Switch to branch `branch-name` in any component where it is present.
+Switch to branch or tag `ref-name` in any component where it is present.
 ### Usage
 
 
 ```
-mepo checkout-if-exists [-h] [-q] [--detach] [-n] branch-name
+mepo checkout-if-exists [-h] [-q] [--detach] [-n] ref-name
 ```
 ### Positional Arguments
 
 
 ```
-  branch-name    Name of branch
+  ref-name       Name of branch or tag
 ```
 ### Optional Arguments
 
@@ -231,8 +230,7 @@ mepo compare [-h] [--all] [--nocolor] [--wrap]
   --wrap      Tells command to ignore terminal size and wrap
 ```
 ## config delete
-Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So
- to delete an `alias` `st` You would run `mepo config delete alias.st`
+Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to delete an `alias` `st` You would run `mepo config delete alias.st`
 ### Usage
 
 
@@ -252,8 +250,7 @@ mepo config delete [-h] entry
   -h, --help  show this help message and exit
 ```
 ## config get
-Get config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to
- get an `alias` `st` You would run `mepo config get alias.st`
+Get config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to get an `alias` `st` You would run `mepo config get alias.st`
 ### Usage
 
 
@@ -287,8 +284,7 @@ mepo config print [-h]
   -h, --help  show this help message and exit
 ```
 ## config set
-Set config `entry` to `value` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form 
-`section.option`. So to set an `alias` for `status` of `st` You would run `mepo config set alias.st status`
+Set config `entry` to `value` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to set an `alias` for `status` of `st` You would run `mepo config set alias.st status`
 ### Usage
 
 
@@ -335,7 +331,7 @@ Diff all components
 
 
 ```
-mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [comp-name [comp-name ...]]
+mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [-b] [comp-name [comp-name ...]]
 ```
 ### Positional Arguments
 
@@ -352,6 +348,8 @@ mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [
   --name-status         Show name-status of changed files
   --ignore-permissions  Tells command to ignore changes in file permissions.
   --staged              Show diff of staged changes
+  -b, --ignore-space-change
+                        Ignore changes in amount of whitespace
 ```
 ## fetch
 Download objects and refs from in component `comp-name`. If no components listed, fetches from all
@@ -740,8 +738,7 @@ mepo unstage [-h] [comp-name [comp-name ...]]
   -h, --help  show this help message and exit
 ```
 ## whereis
-Get the location of component `comp-name` relative to my current location. If `comp-name` is not present, get the 
-relative locations of ALL components.
+Get the location of component `comp-name` relative to my current location. If `comp-name` is not present, get the relative locations of ALL components.
 ### Usage
 
 
