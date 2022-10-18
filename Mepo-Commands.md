@@ -10,6 +10,7 @@ Table of Contents
 	* [branch create](#branch-create)
 	* [branch delete](#branch-delete)
 	* [branch list](#branch-list)
+	* [changed-files](#changed-files)
 	* [checkout](#checkout)
 	* [checkout-if-exists](#checkout-if-exists)
 	* [clone](#clone)
@@ -114,6 +115,27 @@ mepo branch list [-h] [-a] [comp-name [comp-name ...]]
 ```
   -h, --help  show this help message and exit
   -a, --all   list all (local+remote) branches
+```
+## changed-files
+List files that have changes versus the state. By default runs against all components.
+### Usage
+
+
+```
+mepo changed-files [-h] [--full-path] [comp-name [comp-name ...]]
+```
+### Positional Arguments
+
+
+```
+  comp-name    Component to list branches in
+```
+### Optional Arguments
+
+
+```
+  -h, --help   show this help message and exit
+  --full-path  Print with full path
 ```
 ## checkout
 Switch to branch/tag `branch-name` in component `comp-name`. If no components listed, checkout from all. Specifying `-b` causes the branch `branch-name` to be created and checked out.
