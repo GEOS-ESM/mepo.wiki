@@ -101,7 +101,7 @@ List local branches. If no component is specified, runs over all components
 
 
 ```
-mepo branch list [-h] [-a] [comp-name [comp-name ...]]
+mepo branch list [-h] [-a] [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -122,7 +122,7 @@ List files that have changes versus the state. By default runs against all compo
 
 
 ```
-mepo changed-files [-h] [--full-path] [comp-name [comp-name ...]]
+mepo changed-files [-h] [--full-path] [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -143,7 +143,7 @@ Switch to branch/tag `branch-name` in component `comp-name`. If no components li
 
 
 ```
-mepo checkout [-h] [-b] [-q] [--detach] branch-name [comp-name [comp-name ...]]
+mepo checkout [-h] [-b] [-q] [--detach] branch-name [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -353,7 +353,7 @@ Diff all components
 
 
 ```
-mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [-b] [comp-name [comp-name ...]]
+mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [-b] [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -379,7 +379,7 @@ Download objects and refs from in component `comp-name`. If no components listed
 
 
 ```
-mepo fetch [-h] [--all] [-p] [-t] [-f] [comp-name [comp-name ...]]
+mepo fetch [-h] [--all] [-p] [-t] [-f] [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -658,7 +658,7 @@ Create tag <tag-name> in component <comp-name>. If no component is specified, ru
 
 
 ```
-mepo tag create [-h] [-a] [-m message] tag-name [comp-name [comp-name ...]]
+mepo tag create [-h] [-a] [-m message] tag-name [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -682,7 +682,7 @@ Delete tag <tag-name> in component <comp-name>. If no component is specified, ru
 
 
 ```
-mepo tag delete [-h] tag-name [comp-name [comp-name ...]]
+mepo tag delete [-h] tag-name [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -703,7 +703,7 @@ List tags. If no component is specified, runs over all components
 
 
 ```
-mepo tag list [-h] [comp-name [comp-name ...]]
+mepo tag list [-h] [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -723,21 +723,22 @@ Push tag <tag-name> in component <comp-name>. If no component is specified, runs
 
 
 ```
-mepo tag push [-h] [-f] tag-name [comp-name [comp-name ...]]
+mepo tag push [-h] [-f] [-d] tag-name [comp-name ...]
 ```
 ### Positional Arguments
 
 
 ```
-  tag-name     Name of tag
-  comp-name    Component to push tags in
+  tag-name      Name of tag
+  comp-name     Component to push tags in
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help   show this help message and exit
-  -f, --force  Force push (be careful!)
+  -h, --help    show this help message and exit
+  -f, --force   Force push (be careful!)
+  -d, --delete  Delete (be careful!)
 ```
 ## unstage
 Un-stage staged files. If a component is specified, files are un-staged only for that component.
@@ -745,7 +746,7 @@ Un-stage staged files. If a component is specified, files are un-staged only for
 
 
 ```
-mepo unstage [-h] [comp-name [comp-name ...]]
+mepo unstage [-h] [comp-name ...]
 ```
 ### Positional Arguments
 
