@@ -28,6 +28,7 @@ Table of Contents
 	* [pull](#pull)
 	* [pull-all](#pull-all)
 	* [push](#push)
+	* [reset](#reset)
 	* [restore-state](#restore-state)
 	* [save](#save)
 	* [stage](#stage)
@@ -483,6 +484,23 @@ mepo push [-h] comp-name [comp-name ...]
 
 ```
   -h, --help  show this help message and exit
+```
+## reset
+Reset the current mepo clone to the original state. This will delete all subrepos and does not check for uncommitted changes! Must be run in the root of the mepo clone.
+### Usage
+
+
+```
+mepo reset [-h] [-f] [--reclone] [-n]
+```
+### Optional Arguments
+
+
+```
+  -h, --help     show this help message and exit
+  -f, --force    Force action.
+  --reclone      Reclone repos after reset.
+  -n, --dry-run  Dry-run only
 ```
 ## restore-state
 Restores all components to the last saved state.
