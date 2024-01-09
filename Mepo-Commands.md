@@ -191,7 +191,7 @@ Clone repositories.
 
 
 ```
-mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]] [--allrepos] [URL] [directory]
+mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]] [--allrepos] [--partial [partial-type]] [URL] [directory]
 ```
 ### Positional Arguments
 
@@ -211,6 +211,9 @@ mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]
                         Configuration file (ignored if init already called)
   --style [style-type]  Style of directory file, default: prefix, allowed options: naked, prefix, postfix (ignored if init already called)
   --allrepos            Must be passed with -b/--branch. When set, it not only checkouts out the branch/tag for the fixture, but for all the subrepositories as well.
+  --partial [partial-type]
+                        Style of partial clone, default: None, allowed options: blobless, treeless. Note that blobless means cloning with --filter=blob:none and treeless means cloning with --filter=tree:0. NOTE: We do *not* recommend using "treeless" as
+                        it is very aggressive and will cause problems with many git commands.
 ```
 ## commit
 Commit staged files in the specified components
@@ -660,7 +663,7 @@ Check current status of all components
 
 
 ```
-mepo status [-h] [--ignore-permissions] [--nocolor]
+mepo status [-h] [--ignore-permissions] [--nocolor] [--hashes]
 ```
 ### Optional Arguments
 
@@ -669,6 +672,7 @@ mepo status [-h] [--ignore-permissions] [--nocolor]
   -h, --help            show this help message and exit
   --ignore-permissions  Tells command to ignore changes in file permissions.
   --nocolor             Tells status to not display colors.
+  --hashes              Print the exact hash of the HEAD.
 ```
 ## tag create
 Create tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
