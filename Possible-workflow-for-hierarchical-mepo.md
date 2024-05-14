@@ -18,3 +18,4 @@ with a registry file (components.yaml) in each of the repositories GEOSgcm, GEOg
     - Run some testcase
 6. Merge GOCART branch `feature/<user>/gocart/some-change` into GOCART's `develop` branch.
 7. Create a new GOCART tag that includes the new changes - `new-gocart-tag`.
+8. GEOSchem_GridComp's `components.yaml` to point to the new GOCART tag.
