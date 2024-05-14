@@ -1,1 +1,0 @@
-Let’s consider a change in the GOCART component, in the GEOSgcm fixture. The repository hierarchy looks like 
