@@ -1,4 +1,4 @@
-Let’s consider a change in the GOCART component, in the GEOSgcm fixture. The repository hierarchy looks like
+Let’s consider a change in the GOCART component, as part of the GEOSgcm fixture. The repository hierarchy looks like
 
 > GEOSgcm → GEOSgcm_GridComp → GEOSchem_GridComp → GOCART
 
