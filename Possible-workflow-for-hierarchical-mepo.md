@@ -10,38 +10,112 @@ Checkout a version GEOSgcm
 > mepo3 clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git
 ```
 
-## GOCART steps
+
+### GOCART steps
+
+#### Local
 Modify some GOCART file(s)
 
-### Local
 1. Commit change to a new branch (for example `feature/<user>/gocart/some-change`), push the branch.
 2. **GEOSchem_GridComp**: edit the registry entry for GOCART to point to the *new GOCART branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
 3. **GEOSgcm_GridComp**: edit the registry entry for GEOSchem_GridComp to point to the *new GEOSchem_GridComp branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
 4. **GEOSgcm**: edit the registry entry for GEOSgcm_GridComp to point to the *new GEOSgcm_GridComp branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
 
 > [!NOTE]  
-> Steps 1-4 can possibly be automated - say, `mepo3 update-parent`
+> Steps 1-4 can possibly be automated - say, `mepo3 reconcile`
 
 > [!NOTE]  
 > At this point all repositories should be consistent
 
-### Remote
-5. Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
+#### Remote
+1. Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
    - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
    - Build
    - Run some testcase(s)
 
-6. Merge GOCART branch `feature/<user>/gocart/some-change` into GOCART's `develop` branch.
+2. Merge `feature/<user>/gocart/some-change` into `develop`.
 
-7. Wait for `develop` to be merged in to `main`
+3. Wait for `develop` to be merged in to `main`
 
-7. Create a new GOCART v-tag (release) that includes the new changes (e.g. v78.14.1)
+4. Create a new GOCART v-tag (release) that includes the new changes (e.g. `v78.14.1`)
+
 
 ### GEOSchem_GridComp steps
-Modify registry entry for GOCART to point to the new GOCART tag. Repeat [GOCART steps 1-7](#gocart-steps), except that this repo has only 2 ancestors.
+
+#### Local
+Modify registry entry for GOCART to point to the new GOCART tag:
+```diff
+GOCART:
+  local: ./@GOCART
+  remote: ../GOCART.git
+- branch: feature/<user>/gocart/some-change
++ tag: v78.14.1
+  develop: develop
+```
+Commit change to branch `feature/<user>/gocart/some-change`, push the branch.
+
+#### Remote
+1. Create PR for GEOSchem_GridComp to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
+   - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
+   - Build
+   - Run some testcase(s)
+
+2. Merge `feature/<user>/gocart/some-change` into `develop`.
+
+3. Wait for `develop` to be merged in to `main`
+
+4. Create a new GEOSchem_GridComp v-tag (release) that includes the new changes (e.g. `v35.4.0`)
 
 ### GEOSgcm_GridComp steps
-Modify registry entry for GEOSchem_GridComp to point to the new GEOSchem_GridComp tag. Repeat [GOCART steps 1-7](#gocart-steps), except that this repo has only 1 ancestor.
+
+#### Local
+Modify registry entry for GEOSchem_GridComp to point to the new GEOSchem_GridComp tag:
+```diff
+GEOSchem_GridComp:
+  local: ./@GEOSchem_GridComp
+  remote: ../GEOSchem_GridComp.git
+- branch: feature/<user>/gocart/some-change
++ tag: v35.4.0
+  develop: develop
+```
+Commit change to branch `feature/<user>/gocart/some-change`, push the branch.
+
+#### Remote
+1. Create PR for GEOSgcm_GridComp to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
+   - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
+   - Build
+   - Run some testcase(s)
+
+2. Merge `feature/<user>/gocart/some-change` into `develop`.
+
+3. Wait for `develop` to be merged in to `main`
+
+4. Create a new GEOSgcm_GridComp v-tag (release) that includes the new changes (e.g. `v17.4.0`)
+
 
 ### GEOSgcm steps
-Modify registry entry for GEOSgcm_GridComp to point to the new GEOSgcm_GridComp tag. Repeat [GOCART steps 1.7](#gocart-steps), except that this is the fixture repo and does not have any ancestors.
+
+#### Local
+Modify registry entry for GEOSgcm_GridComp to point to the new GEOSgcm_GridComp tag:
+```diff
+GEOSgcm_GridComp:
+  local: ./src/Components/@GEOSgcm_GridComp
+  remote: ../GEOSgcm_GridComp.git
+- branch: feature/<user>/gocart/some-change
++ tag: v17.4.0
+  sparse: ./config/GEOSgcm_GridComp.sparse
+  develop: develop
+```
+
+Commit change to branch `feature/<user>/gocart/some-change`, push the branch.
+
+#### Remote
+
+1. Create PR for GEOSgcm to merge `feature/<user>/gocart/some-change` into `main`. This triggers automated testing
+   - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
+   - Build
+   - Run some testcase(s)
+
+2. Merge `feature/<user>/gocart/some-change` into `main`.
+
+4. Create a new GEOSgcm v-tag (release) that includes the new changes (e.g. `v12.5.0`)
