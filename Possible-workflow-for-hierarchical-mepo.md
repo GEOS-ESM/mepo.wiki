@@ -22,7 +22,7 @@ Modify some GOCART file(s)
 4. **GEOSgcm**: edit the registry entry for GEOSgcm_GridComp to point to the *new GEOSgcm_GridComp branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
 
 > [!NOTE]  
-> Steps 1-4 can possibly be automated - say, `mepo3 reconcile`
+> Steps 1-4 can possibly be automated - say, `mepo3 reconcile feature/<user>/gocart/some-change`
 
 > [!NOTE]  
 > At this point all repositories should be consistent
