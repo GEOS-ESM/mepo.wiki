@@ -8,11 +8,11 @@ with a registry file (components.yaml) in each of the repositories GEOSgcm, GEOg
 3. Move to GOCART’s parent, GEOSchem_GridComp, edit the registry entry for GOCART to point to the new GOCART branch (tag?), commit on a branch (same name as the GOCART branch), push the branch.
 4. Repeat step 3 for components GEOSgcm_GridComp and GEOSgcm.
 
-| 📝 At this point, all repositories should be consistent
-|-
+> [!NOTE]
+> At this point, all repositories should be consistent
 
-| 📝 Steps 3 and 4 can possibly be automated.
-|-
+> [!NOTE]
+> Steps 3 and 4 can possibly be automated.
 
 5. Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
     - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
