@@ -10,6 +10,7 @@ Checkout a version GEOSgcm
 > mepo3 clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git
 ```
 
+> `mepo3 clone` clones the *fixture* repo (and checks out the <version> tag/branch) and recursively clones all the sub-repos.
 
 ### GOCART steps
 
