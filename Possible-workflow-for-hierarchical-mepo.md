@@ -17,3 +17,7 @@ with a registry file (components.yaml) in each of the repositories GEOSgcm, GEOg
 
 1. GEOSchem_GridComp
     - `components.yaml` now needs to point to the new GOCART tag. Repeat GOCART steps.
+
+1. GEOSgcm_GridComp
+
+1. GEOSgcm
