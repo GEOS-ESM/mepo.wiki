@@ -10,8 +10,10 @@ Checkout a version GEOSgcm
 > mepo3 clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git
 ```
 
-### GOCART steps
+## GOCART steps
 Modify some GOCART file(s)
+
+### Local
 1. Commit change to a new branch (for example `feature/<user>/gocart/some-change`), push the branch.
 2. **GEOSchem_GridComp**: edit the registry entry for GOCART to point to the *new GOCART branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
 3. **GEOSgcm_GridComp**: edit the registry entry for GEOSchem_GridComp to point to the *new GEOSchem_GridComp branch*, commit on a branch (*same name as the GOCART branch*), push the branch.
@@ -23,6 +25,7 @@ Modify some GOCART file(s)
 > [!NOTE]  
 > At this point all repositories should be consistent
 
+### Remote
 5. Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
    - Checkout fixture: `mepo3 clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
    - Build
@@ -30,7 +33,9 @@ Modify some GOCART file(s)
 
 6. Merge GOCART branch `feature/<user>/gocart/some-change` into GOCART's `develop` branch.
 
-7. Create a new GOCART tag that includes the new changes - `new-gocart-tag`. Push tag.
+7. Wait for `develop` to be merged in to `main`
+
+7. Create a new GOCART v-tag (release) that includes the new changes (e.g. v78.14.1)
 
 ### GEOSchem_GridComp steps
 Modify registry entry for GOCART to point to the new GOCART tag. Repeat [GOCART steps 1-7](#gocart-steps), except that this repo has only 2 ancestors.
