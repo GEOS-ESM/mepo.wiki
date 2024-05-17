@@ -3,7 +3,7 @@
 > ```shell
 > hepo command [OPTIONS] [repository [repository ...]]
 > ```
-> If a repository is not specified, the command is executed on all repositories. If one or more repositories are specified, the command is executed on the specified repository and all of its upstream repositories.
+> If a repository is not specified, the command is executed on all repositories. If one or more repositories are specified, the command is executed on the specified repository and *all of its upstream repositories*.
 
 Let’s consider a change in the GOCART repository, as part of the GEOSgcm fixture. The repository hierarchy looks like
 
@@ -14,7 +14,7 @@ with a registry file (`.hepo/registry.yaml`) in each of the 3 upstream repositor
 
 Checkout some version of GEOSgcm
 ```shell
-hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git # top-down recursion
+hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git
 ```
 
 `hepo clone` clones the GEOSgcm fixture and recursively clones all the sub-repos
@@ -25,7 +25,7 @@ hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git # top-down recursion
 
 #### (Local) Step 1: Create branch in GOCART and its upstream repositories
 ```shell
-hepo checkout -b feature/<user>/gocart/some-change GOCART # bottom-up recursion
+hepo checkout -b feature/<user>/gocart/some-change GOCART
 ```
 In addition to creating this branch in GOCART and its upstream repositories, `checkout` also updates each of the upstream registries. For example, in GEOSchem_GridComp
 ```diff
@@ -40,21 +40,21 @@ GOCART:
 > [!NOTE]  
 > If we are working on multiple repositories that are not part of the same hierarchical chain, e.g. GOCART and MAPL, we will need to explicitly specify both the repositories
 > ```shell
-> hepo checkout -b feature/<user>/gocart-mapl/some-change GOCART MAPL # bottom-up recursion
+> hepo checkout -b feature/<user>/gocart-mapl/some-change GOCART MAPL
 > ```
 > This will create the branch `feature/<user>/gocart-mapl/some-change` in GOCART, MAPL and all their upstream repositories
 
 #### (Local) Step 2: Modify GOCART files and commit
+Commit all changes to `feature/<user>/gocart/some-change` in GOCART and its upstream repositories
 ```shell
-hepo commit -m "message" GOCART # bottom-up recursion
+hepo commit -m "message" GOCART
 ```
-This commits all changes to `feature/<user>/gocart/some-change` in GOCART and its upstream repositories.
 
 #### (Local) Step 3: Push all changes
+Push `feature/<user>/gocart/some-change` from GOCART and its upstream repositories to remote
 ```shell
-hepo push GOCART # bottom-up recursion
+hepo push GOCART
 ```
-`hepo` being hierarchical, it pushes the branch `feature/<user>/gocart/some-change` from GOCART and its upstream repositories to remote.
 
 > [!NOTE]  
 > At this point all repositories should be consistent, both locally and on remote.
@@ -78,19 +78,17 @@ Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`
 
 ### Local
 
-Check out GOCART tag `v78.14.1` and update upstream registries. Commit and push
+Check out tag `v78.14.1` in the GOCART repository and update `.hepo/registry.yaml` in the upstream registries
 ```shell
 hepo fetch --all
 hepo checkout v78.14.1 GOCART # check out GOCART tag and update registries upstream
 ```
-> [!NOTE]  
-> This checks out tag `v78.14.1` in the GOCART repository and updates `.hepo/registry.yaml` in the upstream repositories.
-
 > [!CAUTION]  
 > In case of a fresh clone, when the upstream repositories don't have `feature/<user>/gocart/some-branch` checked out, we need an extra step
 > ```shell
 > hepo checkout feature/<user>/gocart/some-branch GEOSchem_GridComp
 > ```
+Commit and push
 ```shell
 hepo commit -m "message" GEOSchem_GridComp
 hepo push GEOSchem_GridComp
@@ -110,7 +108,7 @@ Create PR for GEOSchem_GridComp to merge `feature/<user>/gocart/some-change` int
 
 ### Local
 
-Check out GEOSchem_GridComp tag `v35.4.0` and update upstream registries. Commit and push
+Check out tag `v35.4.0` in the GEOSchem_GridComp repository and update `.hepo/registry.yaml` in the upstream registries. Commit and push
 ```shell
 hepo fetch --all
 hepo checkout v35.4.0 GEOSchem_GridComp
@@ -136,7 +134,7 @@ Create PR for GEOSgcm_GridComp to merge `feature/<user>/gocart/some-change` into
 
 ### Local
 
-Check out GEOSgcm_GridComp tag `v17.7.0` and update upstream registries. Commit and push
+Check out tag `v17.7.0` in the GEOSgcm_GridComp repository and update `.hepo/registry.yaml` in the upstream registries. Commit and push
 ```shell
 hepo fetch --all
 hepo checkout v17.7.0 GEOSgcm_GridComp
