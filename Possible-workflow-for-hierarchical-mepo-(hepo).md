@@ -16,8 +16,6 @@ hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git # top-down recursion
 
 ### Local
 
-In GOCART
-
 #### (Local) Step 1: Create branch in GOCART and its upstream repositories
 ```shell
 hepo checkout -b feature/<user>/gocart/some-change GOCART # bottom-up recursion
