@@ -75,6 +75,16 @@ Check out GOCART tag `v78.14.1` and update upstream registries. Commit and push
 ```shell
 hepo fetch --all
 hepo checkout v78.14.1 GOCART # check out GOCART tag and update registries upstream
+```
+> [!NOTE]  
+> This checks out tag `v78.14.1` in the GOCART repository and updates `.hepo/registry.yaml` in the upstream repositories.
+
+> [!CAUTION]  
+> In case of a fresh clone, when the upstream repositories don't have `feature/<user>/gocart/some-branch` checked out, we need an extra step
+> ```shell
+> hepo checkout feature/<user>/gocart/some-branch GEOSchem_GridComp
+> ```
+```shell
 hepo commit -m "message" GEOSchem_GridComp
 hepo push GEOSchem_GridComp
 ```
