@@ -7,7 +7,7 @@ with a registry file (`.hepo/registry.yaml`) in each of the 3 ancestor repositor
 
 Checkout a version GEOSgcm
 ```shell
-hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.gitb # top-down recursion
+hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git # top-down recursion
 ```
 
 `hepo clone` clones the GEOSgcm fixture and recursively clones all the sub-repos
