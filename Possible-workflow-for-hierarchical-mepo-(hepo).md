@@ -81,7 +81,7 @@ Create PR for GOCART to merge `feature/<user>/gocart/some-change` into `develop`
 Check out tag `v78.14.1` in the GOCART repository and update `.hepo/registry.yaml` in the upstream registries
 ```shell
 hepo fetch --all
-hepo checkout v78.14.1 GOCART # check out GOCART tag and update registries upstream
+hepo checkout v78.14.1 GOCART
 ```
 > [!CAUTION]  
 > In case of a fresh clone, when the upstream repositories don't have `feature/<user>/gocart/some-branch` checked out, we need an extra step
