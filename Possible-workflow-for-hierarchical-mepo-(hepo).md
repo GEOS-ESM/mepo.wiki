@@ -2,7 +2,7 @@ Let’s consider a change in the GOCART component, as part of the GEOSgcm fixtur
 
 > GEOSgcm → GEOSgcm_GridComp → GEOSchem_GridComp → GOCART
 
-with a registry file (`.hepo/hepo-config.yaml`) in each of the 3 ancestor repositories GEOSgcm, GEOgcm_GridComp and GEOSchem_GridComp. The workflow for a change in the GOCART component would look like
+with a registry file (`.hepo/registry.yaml`) in each of the 3 ancestor repositories GEOSgcm, GEOgcm_GridComp and GEOSchem_GridComp. The workflow for a change in the GOCART component would look like
 
 
 Checkout a version GEOSgcm
