@@ -118,28 +118,23 @@ Create PR for GEOSgcm_GridComp to merge `feature/<user>/gocart/some-change` into
 
 ### Local
 
-In GEOSgcm_GridComp
+Check out GEOSgcm_GridComp tag `v17.7.0` and update upstream registries. Commit and push
 ```shell
 hepo fetch --all
-git checkout v17.7.0
+hepo checkout v17.7.0 GEOSgcm_GridComp
+hepo commit -m "message" GEOSgcm
+hepo push GEOSgcm
 ```
 
-In GEOSgcm
-```shell
-hepo registry update GEOSgcm --entry GEOSgcm_GridComp v17.7.0
-hepo commit -m "message"
-hepo push
-```
+### Remote - GitHub
 
-### Remote
-
-#### (Remote) Step 1: Pull request
+#### (GitHub) Step 1: Pull request
 Create PR for GEOSgcm to merge `feature/<user>/gocart/some-change` into `develop`. This triggers automated testing
 - Checkout fixture: `hepo clone -b feature/<user>/gocart/some-change git@github.com:GEOS-ESM/GEOSgcm.git`
 - Build
 - Run some testcase(s)
 
-#### (Remote) Step 2: Merge and issue v-tag
+#### (GitHub) Step 2: Merge and issue v-tag
 1. Merge `feature/<user>/gocart/some-change` into `develop`.
 3. Wait for `develop` to be merged in to `main`
 4. Create a new GEOSgcm v-tag (release) that includes the new changes (e.g. `v13.4.0`)
