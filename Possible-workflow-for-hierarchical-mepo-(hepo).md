@@ -35,7 +35,7 @@ hepo checkout -b feature/<user>/gocart/some-change
 ```shell
 hepo commit -m "message"
 ```
-At this point, `hepo` does the following
+`hepo commit` does the following
    1. Commit all GOCART changes to `feature/<user>/gocart/some-change`
    2. Modify registry entry for GOCART to point to the new GOCART tag
       ```diff
