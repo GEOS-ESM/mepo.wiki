@@ -22,7 +22,7 @@ In GOCART
 ```shell
 hepo checkout -b feature/<user>/gocart/some-change GOCART # bottom-up recursion
 ```
-In addition to creating this branch in GOCART and its upstream repositories, `checkout` also modifies the registry entry in each of those repositories. For example, in GEOSchem_GridComp
+In addition to creating this branch in GOCART and its upstream repositories, `checkout` also updates each of the upstream registries. For example, in GEOSchem_GridComp
 ```diff
 GOCART:
   local: ./@GOCART
