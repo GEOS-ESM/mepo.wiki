@@ -90,6 +90,9 @@ hepo push # bottom-up recursion
 > [!CAUTION]  
 > Unlike other `hepo` commands, `registry update` modifies the registry entry of the specified repository only. 
 
+> [!NOTE]  
+> Maybe we can roll the `git checkout v35.4.0` in GEOSchem_GridComp in `registry update`
+
 ### Remote
 
 #### (Remote) Step 1: Pull request
@@ -118,9 +121,6 @@ hepo registry update GEOSgcm_GridComp --entry GEOSchem_GridComp v35.4.0
 hepo commit -m "message"
 hepo push
 ```
-
-> [!NOTE]  
-> Maybe we can roll the `git checkout v35.4.0` in GEOSchem_GridComp in `registry update`
 
 ### Remote
 
