@@ -10,7 +10,7 @@ Checkout a version GEOSgcm
 hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git
 ```
 
-`hepo clone` clones the GEOSgcm fixture and recursively clones all the sub-repos.
+`hepo clone` clones the GEOSgcm fixture and recursively clones all the sub-repos (top-down recursion)
 
 ## GOCART steps
 
@@ -20,24 +20,24 @@ In GOCART
 
 #### (Local) Step 1: Create branch in GOCART and its ancestors
 ```shell
-hepo checkout -b feature/<user>/gocart/some-change
+hepo checkout -b feature/<user>/gocart/some-change # bottom-up recursion
 ```
 `hepo` being hierarchical, it creates a branch with the same name in GOCART and its ancestor repositories.
 
 > [!NOTE]  
 > If we are working on multiple repositories that are not part of the same hierarchical chain, e.g. GOCART and MAPL, we will need to explicitly specify both the repositories
 > ```shell
-> hepo checkout -b feature/<user>/gocart-mapl/some-change GOCART MAPL
+> hepo checkout -b feature/<user>/gocart-mapl/some-change GOCART MAPL # bottom-up recursion
 > ```
 > This will create the branch `feature/<user>/gocart-mapl/some-change` in GOCART, MAPL and all their ancestors
 
 #### (Local) Step 2: Modify GOCART files and commit
 ```shell
-hepo commit -m "message"
+hepo commit -m "message" # bottom-up recursion
 ```
 `hepo commit` does the following
    1. Commit all GOCART changes to `feature/<user>/gocart/some-change`
-   2. Modify registry entry for GOCART to point to the new GOCART tag
+   2. Modify registry entry for GEOSchem_Gridcomp to point to the new GOCART branch
       ```diff
       GOCART:
         local: ./@GOCART
@@ -46,11 +46,13 @@ hepo commit -m "message"
       + branch: feature/<user>/gocart/some-change
         develop: develop
       ```
-      and commit to `feature/<user>/gocart/some-change`. And similarly for GEOSgcm_GridComp and GEOSgcm repositories.
+      and commit to `feature/<user>/gocart/some-change`. 
+   3. Modify registry entry for GEOSgcm_GridComp to point to the new GEOSchem_GridComp branch and commit to `feature/<user>/gocart/some-change`.
+   4. Modify registry entry for GEOSgcm to point to the new GEOSgcm_GridComp branch and commit to `feature/<user>/gocart/some-change`
 
 #### (Local) Step 3: Push all changes
 ```shell
-hepo push
+hepo push # bottom-up recursion
 ```
 `hepo` being hierarchical, it pushes the branch `feature/<user>/gocart/some-change` from GOCART and its ancestors to remote.
 
@@ -76,14 +78,13 @@ In GEOSchem_GridComp
 
 ### Local
 
-#### (Local) Step 1: Update registry
-Since we can't modify registry by hand, we need to use `hepo` to update the GEOSchem_GridComp's registry to point to the GOCART tag that was just created
+Since we can't modify registry by hand, we use `hepo` to update the GEOSchem_GridComp's registry to point to the GOCART tag that was just created. Then commit and push.
 ```shell
-hepo fetch
-hepo checkout feature/<user>/gocart/some-change
+hepo fetch -all # without -all, fetch does bottom-up recursion
+hepo checkout feature/<user>/gocart/some-change # bottom-up recursion
 hepo registry update GEOSchem_GridComp --entry GOCART v78.14.1
-hepo commit -m message
-hepo push
+hepo commit -m "message" # bottom-up recursion
+hepo push # bottom-up recursion
 ```
 > [!WARNING]  
 > Unlike other `hepo` commands, `registry update` modifies the registry entry of the specified repository only. 
@@ -107,13 +108,12 @@ In GEOSgcm_GridComp
 
 ### Local
 
-#### (Local) Step 1: Update registry
-Update GEOSgcm_GridComp's registry to point to the GEOSchem_GridComp tag that was just created
+Update GEOSgcm_GridComp's registry to point to the GEOSchem_GridComp tag that was just created. Then commit and push.
 ```shell
-hepo fetch
+hepo fetch --all
 hepo checkout feature/<user>/gocart/some-change
 hepo registry update GEOSgcm_GridComp --entry GEOSchem_GridComp v35.4.0
-hepo commit -m message
+hepo commit -m "message"
 hepo push
 ```
 
@@ -136,13 +136,12 @@ In GEOSgcm
 
 ### Local
 
-#### (Local) Step 1: Update registry
-Update GEOSgcm's registry to point to the GEOSgcm_GridComp tag that was just created
+Update GEOSgcm's registry to point to the GEOSgcm_GridComp tag that was just created. Then commit and push.
 ```shell
 hepo fetch
 hepo checkout feature/<user>/gocart/some-change
 hepo registry update GEOSgcm --entry GEOSgcm_GridComp v17.7.0
-hepo commit -m message
+hepo commit -m "message"
 hepo push
 ```
 
