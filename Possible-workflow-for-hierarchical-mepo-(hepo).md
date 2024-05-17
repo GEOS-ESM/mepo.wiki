@@ -1,11 +1,18 @@
-Let’s consider a change in the GOCART component, as part of the GEOSgcm fixture. The repository hierarchy looks like
+> [!IMPORTANT]  
+> Most `hepo` commands work as follows (with `clone` being an exception)
+> ```shell
+> hepo command [OPTIONS] [repository [repository ...]]
+> ```
+> If a repository is not specified, the command is executed on all repositories. If one or more repositories are specified, the command is executed on the specified repository and all of its upstream repositories.
+
+Let’s consider a change in the GOCART repository, as part of the GEOSgcm fixture. The repository hierarchy looks like
 
 > GEOSgcm → GEOSgcm_GridComp → GEOSchem_GridComp → GOCART
 
-with a registry file (`.hepo/registry.yaml`) in each of the 3 upstream repositories GEOSgcm, GEOgcm_GridComp and GEOSchem_GridComp. The workflow for a change in the GOCART component would look like
+with a registry file (`.hepo/registry.yaml`) in each of the 3 upstream repositories GEOSgcm, GEOgcm_GridComp and GEOSchem_GridComp. The workflow for a change in the GOCART repository would look like
 
 
-Checkout a version GEOSgcm
+Checkout some version of GEOSgcm
 ```shell
 hepo clone -b <version> git@github.com:GEOS-ESM/GEOSgcm.git # top-down recursion
 ```
