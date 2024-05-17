@@ -108,7 +108,7 @@ In GEOSgcm_GridComp
 ### Local
 
 #### (Local) Step 1: Update registry
-Since we can't modify registry by hand, we need to use `hepo` to update the GEOSgcm_GridComp's registry to point to the GEOSchem_GridComp tag that was just created
+Update GEOSgcm_GridComp's registry to point to the GEOSchem_GridComp tag that was just created
 ```shell
 hepo fetch
 hepo checkout feature/<user>/gocart/some-change
@@ -137,7 +137,7 @@ In GEOSgcm
 ### Local
 
 #### (Local) Step 1: Update registry
-Since we can't modify registry by hand, we need to use `hepo` to update the GEOSgcm's registry to point to the GEOSgcm_GridComp tag that was just created
+Update GEOSgcm's registry to point to the GEOSgcm_GridComp tag that was just created
 ```shell
 hepo fetch
 hepo checkout feature/<user>/gocart/some-change
