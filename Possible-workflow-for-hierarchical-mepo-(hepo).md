@@ -107,6 +107,7 @@ Check out GEOSchem_GridComp tag `v35.4.0` and update upstream registries. Commit
 ```shell
 hepo fetch --all
 hepo checkout v35.4.0 GEOSchem_GridComp
+hepo checkout feature/<user>/gocart/some-branch GEOSgcm_GridComp # to be safe
 hepo commit -m "message" GEOSgcm_GridComp
 hepo push GEOSgcm_GridComp
 ```
@@ -132,6 +133,7 @@ Check out GEOSgcm_GridComp tag `v17.7.0` and update upstream registries. Commit 
 ```shell
 hepo fetch --all
 hepo checkout v17.7.0 GEOSgcm_GridComp
+hepo checkout feature/<user>/gocart/some-branch GEOSgcm
 hepo commit -m "message" GEOSgcm
 hepo push GEOSgcm
 ```
