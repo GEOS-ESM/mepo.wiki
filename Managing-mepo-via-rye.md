@@ -43,7 +43,7 @@ Python version: cpython@3.9.19
 Generating production lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements.lock
 Generating dev lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements-dev.lock
 Installing dependencies
-   Built file:///Users/pchakrab/Workspace/tmp/mepo                             Built 1 editable in 728ms
+   Built file:///Users/pchakrab/Workspace/tmp/mepo Built 1 editable in 728ms
 Installed 29 packages in 74ms
  + astroid==3.2.1
  + black==24.4.2
@@ -76,7 +76,7 @@ Installed 29 packages in 74ms
  + virtualenv==20.26.2
 Done!
 ```
-
+We are now ready to activate our virtualenv and start developing
 ```shell
 source .venv/bin/activate
 ```
