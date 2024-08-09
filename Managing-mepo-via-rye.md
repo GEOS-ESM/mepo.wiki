@@ -32,7 +32,51 @@ configured sources:
 ```shell
 rye sync
 ```
-This would download the targeted Python version, create the virtualenv `.venv`, install dependencies, and install the executable `mepo` in `.venv/bin`
+This would download the targeted Python version, create the virtualenv `.venv`, install dependencies (for development), and install the executable `mepo` in `.venv/bin`
+```
+Downloading cpython@3.9.19  <--- Since we are targeting Python 3.9
+Checking checksum
+Unpacking
+Downloaded cpython@3.9.19
+Initializing new virtualenv in /Users/pchakrab/Workspace/tmp/mepo/.venv
+Python version: cpython@3.9.19
+Generating production lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements.lock
+Generating dev lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements-dev.lock
+Installing dependencies
+   Built file:///Users/pchakrab/Workspace/tmp/mepo                             Built 1 editable in 728ms
+Installed 29 packages in 74ms
+ + astroid==3.2.1
+ + black==24.4.2
+ + cfgv==3.4.0
+ + click==8.1.7
+ + colorama==0.4.6
+ + dill==0.3.8
+ + distlib==0.3.8
+ + filelock==3.14.0
+ + flake8==7.0.0
+ + identify==2.5.36
+ + isort==5.13.2
+ + mccabe==0.7.0
+ + mdutils==1.6.0
+ + mepo==2.0.0 (from file:///Users/pchakrab/Workspace/tmp/mepo)
+ + mypy-extensions==1.0.0
+ + nodeenv==1.8.0
+ + packaging==24.0
+ + pathspec==0.12.1
+ + platformdirs==4.2.2
+ + pre-commit==3.7.1
+ + pycodestyle==2.11.1
+ + pyflakes==3.2.0
+ + pylint==3.2.0
+ + pyyaml==6.0.1
+ + setuptools==70.0.0
+ + tomli==2.0.1
+ + tomlkit==0.12.5
+ + typing-extensions==4.11.0
+ + virtualenv==20.26.2
+Done!
+```
+
 ```shell
 source .venv/bin/activate
 ```
@@ -42,7 +86,7 @@ Update version number in `pyproject.toml` and run
 ```shell
 rye build
 ```
-This creates `mepo-2.0.0-py3-none-any.whl` and `mepo-2.0.0.tar.gz` in the `dist` directory
+This creates `mepo-<version>-py3-none-any.whl` and `mepo-<version>.tar.gz` in the `dist` directory
 
 #### Publish (to pypi.org)
 ```shell
