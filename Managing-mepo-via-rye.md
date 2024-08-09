@@ -76,6 +76,12 @@ Installed 29 packages in 74ms
  + virtualenv==20.26.2
 Done!
 ```
+> [!NOTE]  
+> One can use an existing Python installation, but that needs to be registered with `rye` first (before running `rye sync`), via
+> ```shell
+> rye toolchain register <PATH>
+> ```
+
 We are now ready to activate our virtualenv and start developing
 ```shell
 source .venv/bin/activate
