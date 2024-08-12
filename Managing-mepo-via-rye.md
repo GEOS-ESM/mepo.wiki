@@ -18,9 +18,9 @@ rye show
 ```
 This reads the project's `pyproject.toml` and would output something like
 ```
-roject: mepo
-path: /Users/pchakrab/Workspace/tmp/mepo
-venv: /Users/pchakrab/Workspace/tmp/mepo/.venv
+project: mepo
+path: /path/to/mepo
+venv: /path/to/mepo/.venv
 target python: 3.9
 venv python: cpython@3.9.19
 virtual: false
