@@ -93,7 +93,19 @@ Update version number in `pyproject.toml` and run
 rye build
 ```
 This creates `mepo-<version>-py3-none-any.whl` and `mepo-<version>.tar.gz` in the `dist` directory
-
+```
+building mepo
+* Creating virtualenv isolated environment...
+* Installing packages in isolated environment... (hatchling)
+* Getting build dependencies for sdist...
+* Building sdist...
+* Building wheel from sdist
+* Creating virtualenv isolated environment...
+* Installing packages in isolated environment... (hatchling)
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built mepo-<version>.tar.gz and mepo-<version>-py3-none-any.whl
+```
 #### Publish (to pypi.org)
 ```shell
 rye publish
