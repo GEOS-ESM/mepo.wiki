@@ -110,3 +110,13 @@ Successfully built mepo-<version>.tar.gz and mepo-<version>-py3-none-any.whl
 ```shell
 rye publish
 ```
+```
+Uploading distributions to https://upload.pypi.org/legacy/
+Uploading mepo-<version>-py3-none-any.whl
+100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB • 00:00 • 120.2 MB/s
+Uploading mepo-<version>.tar.gz
+100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.8/55.8 kB • 00:00 • 120.5 MB/s
+
+View at:
+https://pypi.org/project/mepo/<version>/
+```
