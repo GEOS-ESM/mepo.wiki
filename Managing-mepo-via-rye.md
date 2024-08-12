@@ -38,12 +38,12 @@ Downloading cpython@3.9.19  <--- Since we are targeting Python 3.9
 Checking checksum
 Unpacking
 Downloaded cpython@3.9.19
-Initializing new virtualenv in /Users/pchakrab/Workspace/tmp/mepo/.venv
+Initializing new virtualenv in /path/to/mepo/.venv
 Python version: cpython@3.9.19
-Generating production lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements.lock
-Generating dev lockfile: /Users/pchakrab/Workspace/tmp/mepo/requirements-dev.lock
+Generating production lockfile: /path/to/mepo/requirements.lock
+Generating dev lockfile: /path/to/mepo/requirements-dev.lock
 Installing dependencies
-   Built file:///Users/pchakrab/Workspace/tmp/mepo Built 1 editable in 728ms
+   Built file:///path/to/mepo Built 1 editable in 728ms
 Installed 29 packages in 74ms
  + astroid==3.2.1
  + black==24.4.2
@@ -58,7 +58,7 @@ Installed 29 packages in 74ms
  + isort==5.13.2
  + mccabe==0.7.0
  + mdutils==1.6.0
- + mepo==2.0.0 (from file:///Users/pchakrab/Workspace/tmp/mepo)
+ + mepo==2.0.0 (from file:///path/to/mepo)
  + mypy-extensions==1.0.0
  + nodeenv==1.8.0
  + packaging==24.0
