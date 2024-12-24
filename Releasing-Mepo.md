@@ -14,7 +14,8 @@ For spack, the release process is the usual:
 
 1. `spack checksum mepo`
 2. `spack edit mepo`
-3. Make a PR
+3. `spack checksum -l --verify mepo`
+4. Make a PR
 
 ## Brew
 
