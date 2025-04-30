@@ -73,6 +73,11 @@ We are now ready to activate our virtualenv and start developing
 source .venv/bin/activate
 ```
 
+#### Running tests
+```shell
+uv run pytest -v
+```
+
 #### Build (for distribution)
 Update version number in `pyproject.toml` and run
 ```shell
