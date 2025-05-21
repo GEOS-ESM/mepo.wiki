@@ -186,9 +186,8 @@ As you see, we are now on `develop` for `GEOSgcm_GridComp` and `GEOSgcm_App` but
 
 GEOS recommends the use of [Git-Flow style branch naming](https://nvie.com/posts/a-successful-git-branching-model/#supporting-branches) in the style of:
 ```
-branchtype/username/description
+branchtype/description
 ```
-The `username` is self-explanatory and is mainly there for easy determination of who a branch might belong to (as branches often can become stale or abandoned).
 
 ### Branch Type
 
@@ -214,7 +213,7 @@ feature/mathomp4/#345-awesome-new-feature
 ```
 
 Now we will checkout a new feature branch
-`feature/<username>/feature-dev` in components `GEOSgcm_GridComp` and
+`feature/feature-dev` in components `GEOSgcm_GridComp` and
 `GEOSgcm_App`
 ```console
 $ mepo checkout -b feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
@@ -469,7 +468,7 @@ $ mepo develop GEOSgcm_GridComp GEOSgcm_App
 `mepo develop` looks inside of `components.yaml` to find the branch specified for development. For these two repos, that is `develop`.
 then go back to our feature branches:
 ```console
-$ mepo checkout feature/<username>/feature-dev GEOSgcm_GridComp GEOSgcm_App
+$ mepo checkout feature/feature-dev GEOSgcm_GridComp GEOSgcm_App
 ```
 Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.
 
