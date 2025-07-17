@@ -209,21 +209,21 @@ There are three general branch types:
 
 The `description` is mainly for to help identify the purpose of a feature branch. We recommend that users first file an Issue on the repositories where the feature is going. You can then prepend your feature branch description with the issue number. So let's say you open an issue and it is issue #345, then you can make a branch name like:
 ```
-feature/mathomp4/#345-awesome-new-feature
+feature/#345-awesome-new-feature
 ```
 
 Now we will checkout a new feature branch
 `feature/feature-dev` in components `GEOSgcm_GridComp` and
 `GEOSgcm_App`
 ```console
-$ mepo checkout -b feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
-+ GEOSgcm_GridComp: feature/mathomp4/#345-awesome-new-feature
-+ GEOSgcm_App: feature/mathomp4/#345-awesome-new-feature
+$ mepo checkout -b feature/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
++ GEOSgcm_GridComp: feature/#345-awesome-new-feature
++ GEOSgcm_App: feature/#345-awesome-new-feature
 ```
 The above command is equivalent to running the following two commands
 ```console
-$ mepo branch create feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
-$ mepo checkout feature/mathomp4/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
+$ mepo branch create feature/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
+$ mepo checkout feature/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 ```
 
 If you now run `mepo status`, you'll see:
@@ -238,13 +238,13 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.3 (DH)
 MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (b) feature/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
@@ -265,13 +265,13 @@ NCEP_Shared            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.3 (DH)                  | (t) v1.3.3 (DH)
 MAPL                   | (t) v2.3.4 (DH)                  | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH) | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (t) v1.11.2 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (t) v1.11.2 (DH)                 | (b) feature/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)                  | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)             | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)                  | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)        | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)             | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (t) v1.3.10 (DH)                 | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (t) v1.3.10 (DH)                 | (b) feature/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)                  | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)                  | (t) v1.0.1 (DH)
 ```
@@ -293,7 +293,7 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, not staged
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
@@ -364,14 +364,14 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/#345-awesome-new-feature
    | GEOS_GcmGridComp.F90: modified, staged
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (b) feature/#345-awesome-new-feature
    | AGCM.rc.tmpl: modified, staged
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
@@ -416,13 +416,13 @@ NCEP_Shared            | (t) v1.0.1 (DH)
 GMAO_Shared            | (t) v1.3.0 (DH)
 MAPL                   | (t) v2.3.4 (DH)
 FMS                    | (t) geos/2019.01.02+noaff.1 (DH)
-GEOSgcm_GridComp       | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_GridComp       | (b) feature/#345-awesome-new-feature
 FVdycoreCubed_GridComp | (t) v1.2.5 (DH)
 fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (b) feature/#345-awesome-new-feature
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
@@ -436,27 +436,27 @@ $ mepo push GEOSgcm_GridComp GEOSgcm_App
 ----------
 Pushed: GEOSgcm_GridComp
 ----------
-Branch 'feature/mathomp4/#345-awesome-new-feature' set up to track remote branch 'feature/mathomp4/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_GridComp.git'.
+Branch 'feature/#345-awesome-new-feature' set up to track remote branch 'feature/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_GridComp.git'.
 Warning: No xauth data; using fake authentication data for X11 forwarding.
 X11 forwarding request failed on channel 0
 remote:
-remote: Create a pull request for 'feature/mathomp4/#345-awesome-new-feature' on GitHub by visiting:
-remote:      https://github.com/GEOS-ESM/GEOSgcm_GridComp/pull/new/feature/mathomp4/#345-awesome-new-feature
+remote: Create a pull request for 'feature/#345-awesome-new-feature' on GitHub by visiting:
+remote:      https://github.com/GEOS-ESM/GEOSgcm_GridComp/pull/new/feature/#345-awesome-new-feature
 remote:
 To github.com:GEOS-ESM/GEOSgcm_GridComp.git
- * [new branch]      feature/mathomp4/#345-awesome-new-feature -> feature/mathomp4/#345-awesome-new-feature
+ * [new branch]      feature/#345-awesome-new-feature -> feature/#345-awesome-new-feature
 ----------
 Pushed: GEOSgcm_App
 ----------
-Branch 'feature/mathomp4/#345-awesome-new-feature' set up to track remote branch 'feature/mathomp4/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_App.git'.
+Branch 'feature/#345-awesome-new-feature' set up to track remote branch 'feature/#345-awesome-new-feature' from 'git@github.com:GEOS-ESM/GEOSgcm_App.git'.
 Warning: No xauth data; using fake authentication data for X11 forwarding.
 X11 forwarding request failed on channel 0
 remote:
-remote: Create a pull request for 'feature/mathomp4/#345-awesome-new-feature' on GitHub by visiting:
-remote:      https://github.com/GEOS-ESM/GEOSgcm_App/pull/new/feature/mathomp4/#345-awesome-new-feature
+remote: Create a pull request for 'feature/#345-awesome-new-feature' on GitHub by visiting:
+remote:      https://github.com/GEOS-ESM/GEOSgcm_App/pull/new/feature/#345-awesome-new-feature
 remote:
 To github.com:GEOS-ESM/GEOSgcm_App.git
- * [new branch]      feature/mathomp4/#345-awesome-new-feature -> feature/mathomp4/#345-awesome-new-feature
+ * [new branch]      feature/#345-awesome-new-feature -> feature/#345-awesome-new-feature
 ```
 
 # Merging with development
