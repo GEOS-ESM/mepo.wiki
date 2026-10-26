@@ -2,10 +2,10 @@ This page will detail instructions on how to release `mepo`
 
 ## PyPI
 
-Use `rye` to publish to PyPI with:
+Use `uv` to publish to PyPI with:
 
 ```
-rye publish
+uv publish
 ```
 
 ## Spack
