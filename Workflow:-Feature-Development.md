@@ -4,6 +4,9 @@ Developer starts development of a new feature on some fixture (e.g.
 
 A typical mepo workflow can be as follows:
 
+The output below is a historical example; component versions will differ today.
+For current command options, use `mepo <command> --help` or the [command reference](Mepo-Commands).
+
    * [Cloning with mepo](#cloning-with-mepo)
       * [Clone top level fixture with All-in-One mepo clone](#clone-top-level-fixture-with-all-in-one-mepo-clone)
          * [Separate Commands](#separate-commands)
@@ -55,9 +58,11 @@ Note that the `mepo clone` command is actually a combination of a few `mepo` com
 
 1. Clone from git
 2. Change directory into clone
-3. Run `mepo init`
-4. Run `mepo clone`
-5. Change back down directory
+3. Run `mepo clone` (which initializes the saved state if needed)
+4. Return to the original directory
+
+The explicit `mepo init` shown below is optional and deprecated; it is scheduled
+for removal in version 3. Prefer `mepo clone` to initialize and clone in one step.
 
 ```console
 $ git clone git@github.com:GEOS-ESM/GEOSgcm.git
@@ -84,7 +89,12 @@ CPLFCST_Etc            | (t) v1.0.1
 $ cd ..
 ```
 
-`mepo` reads a list of components (e.g. [components.yaml](https://github.com/GEOS-ESM/GEOSgcm/blob/master/components.yaml)) and saves it as an internal state. All subsequent `mepo` commands work off of that saved state. If the default config file, `components.yaml`, is not present in the directory from where `mepo` is run, one can run `mepo init /path/to/mepo/config/file`. Running `mepo clone` then clones all the "subcomponents" that are included in `components.yaml`.
+`mepo` reads a component registry (usually `components.yaml`) and saves it as
+internal state. Subsequent commands work from that saved state, not by rereading
+the YAML. In an uninitialized fixture, use
+`mepo clone --registry /path/to/components.yaml` to select a different registry.
+The deprecated explicit initialization form is
+`mepo init --registry /path/to/components.yaml`, followed by `mepo clone`.
 
 ## `mepo status`
 
@@ -117,6 +127,10 @@ Note that most `mepo` commands other than `init` and `clone` will work *anywhere
 Also, this this was a clone of the `main` branch of GEOSgcm, if you do these same commands at a later date, the tag numbers, etc. might be different as development might have moved forward.
 
 # Building the model
+
+These are historical GEOS build examples, not current platform setup instructions.
+Check your GEOS checkout's build documentation and site guidance for supported
+compilers, modules, dependencies, and job limits.
 
 At this point, you have the model as it is defined in `components.yaml`. You can build the model now or at any stage. This can be done either with `parallel_build.csh` or with a manual CMake/make procedure.
 
@@ -180,7 +194,9 @@ GEOSgcm_App            | (b) develop
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
 ```
-As you see, we are now on `develop` for `GEOSgcm_GridComp` and `GEOSgcm_App` but the actual development branch is what is listed in `components.yaml`. 
+As you see, we are now on `develop` for `GEOSgcm_GridComp` and `GEOSgcm_App`.
+The development branch is the one recorded in saved state when the registry was
+read; changing `components.yaml` alone does not change it.
 
 ## Create feature branches
 
@@ -213,7 +229,7 @@ feature/#345-awesome-new-feature
 ```
 
 Now we will checkout a new feature branch
-`feature/feature-dev` in components `GEOSgcm_GridComp` and
+`feature/#345-awesome-new-feature` in components `GEOSgcm_GridComp` and
 `GEOSgcm_App`
 ```console
 $ mepo checkout -b feature/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
@@ -252,9 +268,10 @@ Notice how `GEOSgcm_GridComp` and `GEOSgcm_App` are now changed to new branches 
 
 ## `mepo compare`
 
-Another command worth mentioning is `mepo compare` which compares the current state of the checkout to that of the original (or last saved, see below) state:
+Another command worth mentioning is `mepo compare` which compares the current state of the checkout to that of the original (or last saved, see below) state.
+By default it shows only changed components; use `--all` for the full table below:
 ```console
-$ mepo compare
+$ mepo compare --all
 Repo                   | Original                         | Current
 ---------------------- | -------------------------------- | -------
 GEOSgcm                | (b) main                         | (b) main
@@ -300,7 +317,7 @@ fvdycore               | (t) geos/v1.1.3 (DH)
 GEOSchem_GridComp      | (t) v1.4.1 (DH)
 mom                    | (t) geos/5.1.0+1.1.1 (DH)
 mom6                   | (t) geos/v1.1.0 (DH)
-GEOSgcm_App            | (b) feature/mathomp4/#345-awesome-new-feature
+GEOSgcm_App            | (b) feature/#345-awesome-new-feature
    | AGCM.rc.tmpl: modified, not staged
 UMD_Etc                | (t) v1.0.3 (DH)
 CPLFCST_Etc            | (t) v1.0.1 (DH)
@@ -465,16 +482,18 @@ If your science development takes a while, it might be necessary to sync up with
 ```console
 $ mepo develop GEOSgcm_GridComp GEOSgcm_App
 ```
-`mepo develop` looks inside of `components.yaml` to find the branch specified for development. For these two repos, that is `develop`.
-then go back to our feature branches:
+`mepo develop` checks out each component's development branch from saved state
+and pulls its latest changes. For these two repos, that is `develop`. It does not
+reread `components.yaml`.
+Then go back to our feature branches:
 ```console
-$ mepo checkout feature/feature-dev GEOSgcm_GridComp GEOSgcm_App
+$ mepo checkout feature/#345-awesome-new-feature GEOSgcm_GridComp GEOSgcm_App
 ```
 Merge changes in the `develop` branches into feature branches. This step needs to be done manually, using `git` commands.
 
 For our example:
 ```console
-$ git merge <develop-branch>
+$ git merge develop
 ```
 Depending on how long your work has taken, this might cause conflicts that are often easily solved. If you have issues, contact the SI Team. After that, you can re-push your branches (after testing!):
 ```console
@@ -491,4 +510,12 @@ Finally, go to the remote location (GitHub or similar) of each component and iss
 $ mepo save
 Components written to '/Users/mathomp4/Temp/v10.16.0/components-new.yaml'
 ```
-`mepo save` requires that each modified component is on a branch that is synced with remote. A `mepo save`, without a file name, creates `components-new.yaml`, in the directory where the command was run. A new config file name can be specified via `mepo save <new-confile-file.yaml>`.
+`mepo save` updates internal state and writes a component registry; it does not
+commit or push your work. Branches, tags, and commit hashes can be recorded.
+When recording a changed version, mepo checks that its local commit matches the
+remote; commit and push your work first. This is not a general check for a clean
+working tree or for every unchanged branch being up to date.
+
+Without a file name, it writes `components-new.yaml` at the **fixture root**, even
+when run from a subdirectory. Use `mepo save new-components.yaml` for another name;
+relative paths are rooted at the fixture root, and absolute paths are accepted.

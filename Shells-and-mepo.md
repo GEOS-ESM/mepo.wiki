@@ -82,7 +82,7 @@ This adds a `mepo-cd` function to the shell.
 
 ### zsh
 
-For zsh, grab the `mepo-cd.bash` script from the mepo repo:
+For zsh, grab the `mepo-cd.zsh` script from the mepo repo:
 
 ```
 wget https://raw.githubusercontent.com/GEOS-ESM/mepo/refs/heads/main/etc/mepo-cd.zsh

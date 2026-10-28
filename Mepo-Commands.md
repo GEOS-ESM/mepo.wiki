@@ -43,6 +43,7 @@ Table of Contents
 	* [tag list](#tag-list)
 	* [tag push](#tag-push)
 	* [unstage](#unstage)
+	* [update-state](#update-state)
 	* [whereis](#whereis)
 
 # Overview
@@ -50,6 +51,10 @@ Table of Contents
 
 
 mepo provides many different commands for working with a multi-repository fixture.
+
+This reference is generated from the development source, including unreleased
+changes. Run `mepo <command> --help` for the options in your installed version.
+See [Configuration](Configuration) for released and unreleased retry settings.
 
 # Commands
 
@@ -65,8 +70,8 @@ mepo branch create [-h] branch-name comp-name [comp-name ...]
 
 
 ```
-  branch-name  Name of branch
-  comp-name    Component to create branches in
+  branch-name  name of branch
+  comp-name    component to create branches in
 ```
 ### Optional Arguments
 
@@ -80,21 +85,22 @@ Delete branch <branch-name> in component <comp-name>
 
 
 ```
-mepo branch delete [-h] [--force] branch-name comp-name [comp-name ...]
+mepo branch delete [-h] [--force]
+                                 branch-name comp-name [comp-name ...]
 ```
 ### Positional Arguments
 
 
 ```
-  branch-name  Name of branch
-  comp-name    Component to delete branches in
+  branch-name  name of branch
+  comp-name    component to delete branches in
 ```
 ### Optional Arguments
 
 
 ```
   -h, --help   show this help message and exit
-  --force      Delete branch even if it has not been fully merged
+  --force      delete branch even if it has not been fully merged
 ```
 ## branch list
 List local branches. If no component is specified, runs over all components
@@ -102,13 +108,13 @@ List local branches. If no component is specified, runs over all components
 
 
 ```
-mepo branch list [-h] [-a] [comp-name ...]
+mepo branch list [-h] [-a] [--nocolor] [comp-name ...]
 ```
 ### Positional Arguments
 
 
 ```
-  comp-name   Component to list branches in
+  comp-name   component to list branches in
 ```
 ### Optional Arguments
 
@@ -116,9 +122,11 @@ mepo branch list [-h] [-a] [comp-name ...]
 ```
   -h, --help  show this help message and exit
   -a, --all   list all (local+remote) branches
+  --nocolor   do not display color
 ```
 ## changed-files
-List files that have changes versus the state. By default runs against all components.
+List files that have changes versus the state. By default runs against all
+components.
 ### Usage
 
 
@@ -139,12 +147,15 @@ mepo changed-files [-h] [--full-path] [comp-name ...]
   --full-path  Print with full path
 ```
 ## checkout
-Switch to branch/tag `branch-name` in component `comp-name`. If no components listed, checkout from all. Specifying `-b` causes the branch `branch-name` to be created and checked out.
+Switch to branch/tag `branch-name` in component `comp-name`. If no components
+listed, checkout from all. Specifying `-b` causes the branch `branch-name` to
+be created and checked out.
 ### Usage
 
 
 ```
-mepo checkout [-h] [-b] [-q] [--detach] branch-name [comp-name ...]
+mepo checkout [-h] [-b] [-q] [--detach]
+                            branch-name [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -191,7 +202,10 @@ Clone repositories.
 
 
 ```
-mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]] [--allrepos] [--partial [partial-type]] [URL] [directory]
+mepo clone [-h] [--branch [name]] [--registry [registry]]
+                         [--style [style-type]] [--allrepos]
+                         [--partial [partial-type]] [--verbose]
+                         [URL] [directory]
 ```
 ### Positional Arguments
 
@@ -206,14 +220,27 @@ mepo clone [-h] [--branch [name]] [--config [config-file]] [--style [style-type]
 ```
   -h, --help            show this help message and exit
   --branch [name], -b [name]
-                        Branch/tag of URL to initially clone (Only allowed with URL!)
-  --config [config-file]
-                        Configuration file (ignored if init already called)
-  --style [style-type]  Style of directory file, default: prefix, allowed options: naked, prefix, postfix (ignored if init already called)
-  --allrepos            Must be passed with -b/--branch. When set, it not only checkouts out the branch/tag for the fixture, but for all the subrepositories as well.
+                        Branch/tag of URL to initially clone (Only allowed
+                        with URL!)
+  --registry [registry]
+                        Registry (default: None)
+  --style [style-type]  Style of directory file, default: prefix, allowed
+                        options: naked, prefix, postfix (ignored if init
+                        already called)
+  --allrepos            Must be passed with -b/--branch. When set, it not only
+                        checkouts out the branch/tag for the fixture, but for
+                        all the subrepositories as well.
   --partial [partial-type]
-                        Style of partial clone, default: None, allowed options: blobless, treeless. Note that blobless means cloning with --filter=blob:none and treeless means cloning with --filter=tree:0. NOTE: We do *not* recommend using "treeless" as
-                        it is very aggressive and will cause problems with many git commands.
+                        Style of partial clone, default: None. Allowed
+                        options: None, blobless, treeless. None: normal full
+                        git clone, blobless: cloning with "--
+                        filter=blob:none", treeless: cloning with "--
+                        filter=tree:0". NOTE: We do *not* recommend using
+                        "treeless" as it is very aggressive and will cause
+                        problems with many git commands.
+  --verbose, -v         Show git's error output and retry notices for clone
+                        and post-clone checkout attempts (or set verbose =
+                        true in [git] of ~/.mepoconfig)
 ```
 ## commit
 Commit staged files in the specified components
@@ -239,7 +266,8 @@ mepo commit [-h] [-a] [-m message] comp-name [comp-name ...]
                         Message to commit with
 ```
 ## compare
-Compare current and original states of all components. Will only show differing repos unless --all is passed in
+Compare current and original states of all components. Will only show
+differing repos unless --all is passed in
 ### Usage
 
 
@@ -256,7 +284,9 @@ mepo compare [-h] [--all] [--nocolor] [--wrap]
   --wrap      Tells command to ignore terminal size and wrap
 ```
 ## config delete
-Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to delete an `alias` `st` You would run `mepo config delete alias.st`
+Delete config `entry` in `.mepoconfig`. Note this uses gitconfig style where
+`entry` is of the form `section.option`. So to delete an `alias` `st` You
+would run `mepo config delete alias.st`
 ### Usage
 
 
@@ -276,7 +306,9 @@ mepo config delete [-h] entry
   -h, --help  show this help message and exit
 ```
 ## config get
-Get config `entry` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to get an `alias` `st` You would run `mepo config get alias.st`
+Get config `entry` in `.mepoconfig`. Note this uses gitconfig style where
+`entry` is of the form `section.option`. So to get an `alias` `st` You would
+run `mepo config get alias.st`
 ### Usage
 
 
@@ -310,7 +342,9 @@ mepo config print [-h]
   -h, --help  show this help message and exit
 ```
 ## config set
-Set config `entry` to `value` in `.mepoconfig`. Note this uses gitconfig style where `entry` is of the form `section.option`. So to set an `alias` for `status` of `st` You would run `mepo config set alias.st status`
+Set config `entry` to `value` in `.mepoconfig`. Note this uses gitconfig style
+where `entry` is of the form `section.option`. So to set an `alias` for
+`status` of `st` You would run `mepo config set alias.st status`
 ### Usage
 
 
@@ -357,7 +391,9 @@ Diff all components
 
 
 ```
-mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [-b] [comp-name ...]
+mepo diff [-h] [--name-only] [--name-status]
+                        [--ignore-permissions] [--staged] [-b]
+                        [comp-name ...]
 ```
 ### Positional Arguments
 
@@ -378,7 +414,8 @@ mepo diff [-h] [--name-only] [--name-status] [--ignore-permissions] [--staged] [
                         Ignore changes in amount of whitespace
 ```
 ## fetch
-Download objects and refs from in component `comp-name`. If no components listed, fetches from all
+Download objects and refs from in component `comp-name`. If no components
+listed, fetches from all
 ### Usage
 
 
@@ -402,21 +439,23 @@ mepo fetch [-h] [--all] [-p] [-t] [-f] [comp-name ...]
   -f, --force  Force action.
 ```
 ## init
-Initialize mepo based on `config-file`
+Initialize mepo from a component registry (deprecated; use clone instead, init
+will be removed in version 3)
 ### Usage
 
 
 ```
-mepo init [-h] [--config [config-file]] [--style [style-type]]
+mepo init [-h] [--registry [REGISTRY]] [--style [style-type]]
 ```
 ### Optional Arguments
 
 
 ```
   -h, --help            show this help message and exit
-  --config [config-file]
+  --registry [REGISTRY]
                         default: components.yaml
-  --style [style-type]  Style of directory file, default: prefix, allowed options: naked, prefix, postfix
+  --style [style-type]  Style of directory file, default: prefix, allowed
+                        options: naked, prefix, postfix
 ```
 ## list
 List all components that are being tracked
@@ -424,13 +463,14 @@ List all components that are being tracked
 
 
 ```
-mepo list [-h]
+mepo list [-h] [-1]
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help  show this help message and exit
+  -h, --help          show this help message and exit
+  -1, --one-per-line  one component per line
 ```
 ## pull
 Pull branches of specified components
@@ -469,7 +509,8 @@ mepo pull-all [-h] [-q]
   -q, --quiet  Suppress prints
 ```
 ## push
-Push local commits to remote for specified component. Use mepo tag push to push tags
+Push local commits to remote for specified component. Use mepo tag push to
+push tags
 ### Usage
 
 
@@ -489,7 +530,9 @@ mepo push [-h] comp-name [comp-name ...]
   -h, --help  show this help message and exit
 ```
 ## reset
-Reset the current mepo clone to the original state. This will delete all subrepos and does not check for uncommitted changes! Must be run in the root of the mepo clone.
+Reset the current mepo clone to the original state. This will delete all
+subrepos and does not check for uncommitted changes! Must be run in the root
+of the mepo clone.
 ### Usage
 
 
@@ -511,33 +554,34 @@ Restores all components to the last saved state.
 
 
 ```
-mepo restore-state [-h]
+mepo restore-state [-h] [--parallel]
 ```
 ### Optional Arguments
 
 
 ```
   -h, --help  show this help message and exit
+  --parallel  Run the parallel version.
 ```
 ## save
-Save current state in a yaml config file
+Save current state in a yaml registry
 ### Usage
 
 
 ```
-mepo save [-h] [config-file]
+mepo save [-h] [registry]
 ```
 ### Positional Arguments
 
 
 ```
-  config-file  default: components-new.yaml
+  registry    default: components-new.yaml
 ```
 ### Optional Arguments
 
 
 ```
-  -h, --help   show this help message and exit
+  -h, --help  show this help message and exit
 ```
 ## stage
 Stage modified & untracked files in the specified component(s)
@@ -664,6 +708,7 @@ Check current status of all components
 
 ```
 mepo status [-h] [--ignore-permissions] [--nocolor] [--hashes]
+                          [--parallel]
 ```
 ### Optional Arguments
 
@@ -673,9 +718,11 @@ mepo status [-h] [--ignore-permissions] [--nocolor] [--hashes]
   --ignore-permissions  Tells command to ignore changes in file permissions.
   --nocolor             Tells status to not display colors.
   --hashes              Print the exact hash of the HEAD.
+  --parallel            Run the parallel version.
 ```
 ## tag create
-Create tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+Create tag <tag-name> in component <comp-name>. If no component is specified,
+runs over all components
 ### Usage
 
 
@@ -699,7 +746,8 @@ mepo tag create [-h] [-a] [-m message] tag-name [comp-name ...]
                         Message for the tag
 ```
 ## tag delete
-Delete tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+Delete tag <tag-name> in component <comp-name>. If no component is specified,
+runs over all components
 ### Usage
 
 
@@ -740,7 +788,8 @@ mepo tag list [-h] [comp-name ...]
   -h, --help  show this help message and exit
 ```
 ## tag push
-Push tag <tag-name> in component <comp-name>. If no component is specified, runs over all components
+Push tag <tag-name> in component <comp-name>. If no component is specified,
+runs over all components
 ### Usage
 
 
@@ -763,7 +812,8 @@ mepo tag push [-h] [-f] [-d] tag-name [comp-name ...]
   -d, --delete  Delete (be careful!)
 ```
 ## unstage
-Un-stage staged files. If a component is specified, files are un-staged only for that component.
+Un-stage staged files. If a component is specified, files are un-staged only
+for that component.
 ### Usage
 
 
@@ -782,8 +832,23 @@ mepo unstage [-h] [comp-name ...]
 ```
   -h, --help  show this help message and exit
 ```
+## update-state
+Permanently convert mepo version 1 state (pickle) to the current JSON format
+### Usage
+
+
+```
+mepo update-state [-h]
+```
+### Optional Arguments
+
+
+```
+  -h, --help  show this help message and exit
+```
 ## whereis
-Get the location of component `comp-name` relative to my current location. If `comp-name` is not present, get the relative locations of ALL components.
+Get the location of component `comp-name` relative to my current location. If
+`comp-name` is not present, get the relative locations of ALL components.
 ### Usage
 
 
